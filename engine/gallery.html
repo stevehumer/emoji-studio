@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>__TITLE__ · __COUNT__ Slack reactions</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        --bg: #f4f6fc;
+        --text: #132848;
+        --ink: #38526e;
+        --card: #fff;
+        --edge: #dce3ef;
+        --blue: #1859bf;
+        --pale: #e6eeff;
+        --s: 128px;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        margin: 0 auto;
+        max-width: 1100px;
+        padding: 35px 22px;
+        color-scheme: light;
+      }
+      body.night {
+        --bg: #16191f;
+        --card: #22252c;
+        --text: #f3f6ff;
+        --edge: #363d49;
+        --ink: #b7c5da;
+        --blue: #a8ccff;
+        --pale: #263b58;
+        color-scheme: dark;
+      }
+      header,
+      nav,
+      footer,
+      .tools {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      header {
+        margin: 0 0 25px;
+      }
+      small {
+        font:
+          650 12px ui-monospace,
+          monospace;
+        letter-spacing: 0.12em;
+        color: var(--blue);
+      }
+      h1 {
+        margin: 6px 0;
+        font-size: clamp(36px, 5vw, 56px);
+        letter-spacing: -0.05em;
+        line-height: 1.12;
+      }
+      p {
+        margin: 6px 0;
+        color: var(--ink);
+      }
+      button,
+      select,
+      a {
+        border-radius: 9px;
+        border: 1px solid var(--edge);
+        font: inherit;
+        font-weight: 580;
+        background: var(--card);
+        color: var(--text);
+        padding: 8px 12px;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      button:hover,
+      a:hover,
+      select:hover {
+        border-color: var(--blue);
+        color: var(--blue);
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+      article {
+        background: var(--card);
+        border: 1px solid var(--edge);
+        border-radius: 18px;
+        text-align: center;
+        padding: 14px 8px 13px;
+      }
+      figure {
+        display: grid;
+        place-items: center;
+        margin: 0 auto 9px;
+        min-height: max(48px, var(--s));
+      }
+      img {
+        display: block;
+        max-width: 100%;
+        width: var(--s);
+      }
+      h2 {
+        font-size: 17px;
+        margin: 0;
+        letter-spacing: -0.025em;
+      }
+      code {
+        display: block;
+        color: var(--ink);
+        font:
+          12px ui-monospace,
+          monospace;
+        overflow-wrap: anywhere;
+        margin: 4px 0 14px;
+      }
+      .tools {
+        justify-content: center;
+        gap: 7px;
+      }
+      .tools > * {
+        font-size: 13px;
+        padding: 6px 10px;
+      }
+      .tools a {
+        background: var(--pale);
+        color: var(--blue);
+        border-color: transparent;
+      }
+      .tools a:hover {
+        border-color: var(--blue);
+      }
+      footer {
+        margin-top: 16px;
+        font-size: 13px;
+        color: var(--ink);
+      }
+      #notice {
+        position: fixed;
+        bottom: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 12px;
+        padding: 12px 18px;
+        background: var(--text);
+        color: var(--card);
+        text-align: center;
+        max-width: 94vw;
+        overflow-wrap: anywhere;
+      }
+      #notice:empty {
+        display: none;
+      }
+      @media (max-width: 950px) {
+        main {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 720px) {
+        main {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 9px;
+        }
+        body {
+          padding: 18px 10px;
+        }
+        h2 {
+          font-size: 15px;
+        }
+        code {
+          font-size: 11px;
+        }
+        .tools > * {
+          font-size: 12px;
+          padding: 5px 6px;
+        }
+        .tools {
+          gap: 4px;
+        }
+      }
+      @media (max-width: 390px) {
+        code {
+          min-height: 26px;
+        }
+        .tools {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <small>__COUNT__ SLACK REACTIONS &nbsp; / &nbsp; CUSTOM EMOJI</small>
+        <h1>__TITLE__</h1>
+        <p>A little more personality for your Slack replies.</p>
+      </div>
+      <nav>
+        <select aria-label="Preview size" id="size">
+          <option value="128">128 px</option>
+          <option value="32">32 px</option>
+          <option value="24">24 px</option>
+          <option value="20">20 px</option>
+          <option value="16">16 px</option></select
+        ><button id="theme">Dark view</button>
+      </nav>
+    </header>
+    <main>__GRID__</main>
+    <footer>
+      <span
+        >Use the PNG files for Slack. Copy a shortcode to use after adding the
+        emoji.</span
+      ><span>128 × 128 · Transparent PNG</span>
+    </footer>
+    <div id="notice" role="status"></div>
+    <script>
+      const q = (id) => document.getElementById(id);
+      let timer;
+      q("theme").onclick = (e) =>
+        (e.target.textContent = document.body.classList.toggle("night")
+          ? "Light view"
+          : "Dark view");
+      q("size").onchange = (e) =>
+        document.body.style.setProperty("--s", e.target.value + "px");
+      for (let button of document.querySelectorAll(".copy"))
+        button.onclick = async () => {
+          let code = button.closest("article").querySelector("code"),
+            value = code.textContent,
+            ok = false;
+          try {
+            await navigator.clipboard.writeText(value);
+            ok = true;
+          } catch {
+            let sel = getSelection();
+            sel.selectAllChildren(code);
+            try {
+              ok = document.execCommand("copy");
+            } catch {}
+            if (ok) sel.removeAllRanges();
+          }
+          q("notice").textContent = ok
+            ? "Copied " + value
+            : "Select and copy " + value;
+          clearTimeout(timer);
+          timer = setTimeout(() => (q("notice").textContent = ""), 2100);
+        };
+    </script>
+  </body>
+</html>

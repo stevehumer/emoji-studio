@@ -1,0 +1,24 @@
+{
+  "pose": "front",
+  "marks": {
+    "crown": [64, 19],
+    "chin": [64, 99],
+    "eyeL": [47, 64],
+    "eyeR": [85, 64],
+    "nose": [65, 73],
+    "lipL": [55, 79],
+    "lipR": [77, 79],
+    "cheekL": [17, 79],
+    "cheekR": [112, 79]
+  },
+  "limbs": "none",
+  "anatomy": {},
+  "notes": "The ears sit above the central crown. This example uses the top of the fur between them.",
+  "review": {
+    "identity": "Warm orange coat, cream brows and cheeks, dark ears and a mint hoodie.",
+    "read": "Open smile and bright eyes. The eyebrows and cheek patches survive reduction.",
+    "box": [53, 77, 79, 95],
+    "exception": "The mouth is small. Both cheeks and open eyes also carry the smile.",
+    "decision": "keep"
+  }
+}

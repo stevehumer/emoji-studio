@@ -1,0 +1,19 @@
+# Keep private artwork and working data out of this repository.
+projects/
+releases/
+*.zip
+*.csv
+*.jpeg
+*.jpg
+*.webp
+*.png
+!examples/*.png
+!docs/preview.png
+*.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.ruff_cache/
+.pytest_cache/

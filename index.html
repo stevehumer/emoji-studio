@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta name="session" content="TOKEN" /><link
+    rel="icon"
+    href="data:,"
+  /><title>Emoji Studio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f6f5f0;
+      color: #222e2d;
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+      margin: 0;
+    }
+    main {
+      max-width: 1240px;
+      margin: auto;
+      padding: 24px;
+    }
+    header,
+    nav,
+    .line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    header {
+      border-bottom: 1px solid #d8dbd6;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+    }
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      letter-spacing: -0.04em;
+    }
+    h1 {
+      font-size: 30px;
+    }
+    h2 {
+      font-size: 26px;
+    }
+    p {
+      margin: 4px 0 12px;
+    }
+    button,
+    select,
+    input,
+    textarea,
+    a {
+      font: inherit;
+      border-radius: 9px;
+      padding: 8px 12px;
+      background: white;
+      color: inherit;
+      border: 1px solid #ced5d2;
+      max-width: 100%;
+    }
+    button,
+    a {
+      cursor: pointer;
+      font-weight: 560;
+      text-decoration: none;
+    }
+    button:hover,
+    a:hover {
+      border-color: #137766;
+      color: #137766;
+    }
+    button.primary,
+    .active {
+      background: #145c52;
+      color: white;
+      border-color: #145c52;
+    }
+    button.primary:hover {
+      background: #10483f;
+      color: white;
+    }
+    textarea,
+    input {
+      width: 100%;
+    }
+    textarea {
+      resize: vertical;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 12px 0 5px;
+    }
+    section,
+    article {
+      background: white;
+      border-radius: 18px;
+      border: 1px solid #e5e6df;
+      padding: 20px;
+      margin: 14px 0;
+    }
+    #setup {
+      max-width: 790px;
+      margin: 36px auto;
+    }
+    small,
+    #status,
+    .sub {
+      font-size: 13px;
+      color: #526460;
+    }
+    .tag {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      font-weight: 750;
+      color: #107567;
+    }
+    #status {
+      position: sticky;
+      top: 5px;
+      background: #ffefc4;
+      border-radius: 8px;
+      z-index: 3;
+      padding: 8px;
+    }
+    #status:empty,
+    [hidden] {
+      display: none !important;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 7px;
+      margin: 14px 0;
+    }
+    .grid button {
+      font-size: 13px;
+      overflow-wrap: anywhere;
+      padding: 9px 2px;
+    }
+    .grid img {
+      max-width: 98%;
+      display: block;
+      margin: auto;
+    }
+    .grid button.active small {
+      color: white;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 16px;
+    }
+    aside {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .refs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    figure {
+      margin: 0;
+      background: #f5f4ef;
+      border-radius: 12px;
+      padding: 5px;
+      text-align: center;
+    }
+    figure img {
+      height: 155px;
+      width: 100%;
+      object-fit: contain;
+    }
+    figcaption {
+      font-size: 12px;
+    }
+    canvas {
+      background: #f3f1ec;
+      width: 100%;
+      max-width: 510px;
+      cursor: crosshair;
+      display: block;
+      margin: 10px auto;
+      touch-action: manipulation;
+    }
+    .strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 52px;
+      padding: 8px;
+      border: 1px solid #eee;
+      border-radius: 8px;
+    }
+    .dark,
+    .dark button {
+      background: #222126;
+      color: white;
+    }
+    .dark small {
+      color: white;
+    }
+    summary {
+      font-weight: 650;
+      cursor: pointer;
+    }
+    pre {
+      font: 12px/1.5 monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    #issues {
+      color: #964818;
+      font-weight: 600;
+    }
+    #versions img {
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    #gallery {
+      border-radius: 12px;
+      padding: 6px;
+    }
+    @media (max-width: 800px) {
+      .split {
+        display: block;
+      }
+      main {
+        padding: 12px;
+      }
+      section,
+      article {
+        padding: 13px;
+      }
+      figure img {
+        height: 96px;
+      }
+    }
+    article,
+    figure,
+    .line > * {
+      min-width: 0;
+    }
+    #title,
+    figcaption,
+    label,
+    button,
+    #issues {
+      overflow-wrap: anywhere;
+    }
+    #continuity {
+      padding: 14px 18px;
+      background: #e2f1ec;
+      border: 1px solid #c6dfd4;
+      border-radius: 14px;
+      margin-top: 14px;
+    }
+    #cueSize {
+      font-variant-numeric: tabular-nums;
+      color: #126b5c;
+      font-weight: bold;
+    }
+    .reviewbox {
+      border-top: 1px solid #ccc;
+      margin-top: 14px;
+      padding-top: 12px;
+    }
+    #duel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: 12px;
+    }
+    #duel img {
+      object-fit: contain;
+    }
+    #duel > div {
+      min-width: 0;
+      border-radius: 12px;
+      padding: 12px;
+      background: #f5f4ef;
+      text-align: center;
+    }
+    #duel .strip {
+      justify-content: center;
+    }
+    #duel > div > img {
+      width: 100%;
+      max-width: 225px;
+    }
+  </style>
+  <main>
+    <header>
+      <h1>Emoji Studio</h1>
+      <nav>
+        <select aria-label="Open project" id="projects"></select
+        ><button id="start">New friend</button>
+      </nav>
+    </header>
+    <div id="status" role="status"></div>
+    <section id="setup">
+      <span class="tag">01 &nbsp; / &nbsp; CHARACTER</span>
+      <h2>Start with one familiar face</h2>
+      <p>
+        Choose a clear front portrait. A second view with a different expression
+        or angle helps. Add it after creating the project. Each person gets a
+        separate folder on this computer. The studio helps you prompt, compare
+        and package artwork you import.
+      </p>
+      <label for="name">Emoji prefix</label
+      ><input id="name" placeholder="sam" maxlength="48" /><small
+        >Used in names like :sam-wave:</small
+      >
+      <label for="photo">Reference photo · JPG, PNG or WebP</label
+      ><input type="file" id="photo" accept="image/png,image/jpeg,image/webp" />
+      <label for="brief">What makes this person recognizable?</label
+      ><textarea
+        id="brief"
+        rows="3"
+        placeholder="Hair, brows, smile, signature clothing, personal jokes, art direction…"
+      ></textarea>
+      <label for="preset">Starter list</label
+      ><select id="preset"></select>
+      <label for="roster">Reactions · edit freely, separated by commas</label
+      ><textarea id="roster" rows="3"></textarea>
+      <aside>
+        <button class="primary" id="create">Create project</button
+        ><button id="cancel" hidden>Cancel</button>
+      </aside>
+    </section>
+    <div id="desk" hidden>
+      <div class="line">
+        <div>
+          <span id="progress" class="tag"></span>
+          <h2 id="title"></h2>
+        </div>
+        <nav>
+          <button id="plan">Edit plan</button><a id="csv">Audit CSV</a
+          ><a id="pairs">Similar pairs</a
+          ><button id="export" class="primary">Export winners</button>
+        </nav>
+      </div>
+      <aside id="downloads"></aside>
+      <div id="continuity">
+        <div class="line">
+          <strong id="coverage"></strong
+          ><button id="handoff">Resume in a fresh chat</button>
+        </div>
+        <textarea
+          id="summary"
+          readonly
+          hidden
+          rows="8"
+          aria-label="Copy project handoff"
+        ></textarea>
+        <details>
+          <summary>Reference photos and identity</summary>
+          <p id="bio"></p>
+          <div id="photos" class="refs"></div>
+          <label for="extraPhoto">Add another private photo</label
+          ><input
+            type="file"
+            id="extraPhoto"
+            accept="image/jpeg,image/png,image/webp"
+          />
+          <label for="role">What does it show?</label
+          ><input
+            id="role"
+            placeholder="Neutral expression, person on the left"
+          />
+          <aside><button id="attach">Save reference</button></aside>
+        </details>
+      </div>
+      <section>
+        <div class="line">
+          <b>Reaction board</b><button id="more">+ Add reaction</button>
+          <nav>
+            <select id="size" aria-label="Preview size">
+              <option>128</option>
+              <option>32</option>
+              <option>24</option>
+              <option>20</option>
+              <option>16</option></select
+            ><button id="dark">Light / dark</button
+            ><button id="blind">Hide names</button>
+          </nav>
+        </div>
+        <div id="gallery" class="grid"></div>
+        <small
+          >✓ selected &nbsp; · &nbsp; ○ newest draft &nbsp; · &nbsp; +
+          planned</small
+        >
+      </section>
+      <section>
+        <div class="line">
+          <h2 id="reaction"></h2>
+          <button id="prompt">Prepare art prompt</button>
+        </div>
+        <details id="planCard">
+          <summary id="briefLine">Reaction plan</summary>
+          <label for="meaning">What does this reply mean?</label
+          ><input id="meaning" placeholder="I’ll take care of it" />
+          <label for="cue">One cue that has to survive at 16 px</label
+          ><input id="cue" placeholder="A rolled sleeve and forward lean" />
+          <aside>
+            <label
+              >How far to push it
+              <select id="level">
+                <option value="0">0 · Natural expression</option>
+                <option value="1">1 · Bold accent</option>
+                <option value="2">2 · Oversized prop</option>
+                <option value="3">3 · Impossible scene</option>
+              </select></label
+            >
+            <label
+              >Pose reference
+              <select id="posePeer"></select></label
+            ><button id="intent">Save plan</button>
+          </aside>
+        </details>
+        <textarea id="text" rows="7" hidden readonly></textarea>
+        <aside id="versions"></aside>
+        <details id="import">
+          <summary>Add an illustrated version</summary>
+          <label
+            >Square transparent PNG · original<input
+              type="file"
+              id="source"
+              accept="image/png"
+          /></label>
+          <label
+            >Optional approved 128 px PNG · otherwise a proof is prepared from
+            the original<input type="file" id="proof" accept="image/png"
+          /></label>
+          <label
+            >Optional matching 512 px PNG<input
+              type="file"
+              id="frame"
+              accept="image/png" /></label
+          ><small
+            >With an automatic proof, originals of at least 512 px also get a
+            framed preview. With a custom proof, supply a matching
+            preview.</small
+          ><br /><button id="add">Import version</button>
+        </details>
+      </section>
+      <div class="split" id="review" hidden>
+        <article>
+          <span class="tag">02 &nbsp; / &nbsp; LANDMARKS</span>
+          <h2 id="version"></h2>
+          <p>
+            Click to mark each point, starting on the viewer’s left. The first
+            nine define the anchor.
+          </p>
+          <aside>
+            <select id="point" aria-label="Marker"></select
+            ><button id="erase">Remove point</button>
+          </aside>
+          <label
+            ><input id="high" type="checkbox" style="width: auto" /> Use source
+            for detail only if framing matches</label
+          ><canvas width="768" height="768" id="canvas"></canvas
+          ><small id="coords"></small>
+          <div id="strips"></div>
+          <aside>
+            <a id="original" target="_blank">View original</a
+            ><button id="match">Compare faces</button
+            ><select id="axis" aria-label="Face alignment">
+              <option value="face">Cheeks + nose</option>
+              <option value="eyes">Eyes</option></select
+            ><button id="compare">Versions side by side</button>
+          </aside>
+          <div class="refs" id="aligned" hidden></div>
+          <div id="duel" hidden></div>
+        </article>
+        <article>
+          <span class="tag">03 &nbsp; / &nbsp; REVIEW</span>
+          <div class="refs" id="references"></div>
+          <aside>
+            <label for="peer">Compare</label
+            ><select id="peer"></select>
+          </aside>
+          <label
+            >Pose
+            <select id="pose">
+              <option value="front">Front portrait</option>
+              <option value="turn">Turn or bow</option>
+              <option value="covered">Obscured</option>
+              <option value="expression">
+                Open mouth / special expression
+              </option>
+              <option value="action">Action / effect</option>
+            </select></label
+          >
+          <label
+            >Hands and arms
+            <select id="limbs">
+              <option value="unknown">Choose…</option>
+              <option value="none">Neither visible</option>
+              <option value="arms">Arms only</option>
+              <option value="hands">Hand visible</option>
+            </select></label
+          >
+          <details id="advanced">
+            <summary>Hand, arm and prop records</summary>
+            <small
+              >Use the coordinate readout below the portrait. The template needs
+              a side, a reason for each exclusion and what you can still see.
+              See docs/Anatomy.md for measurements. Document cropped joints
+              explicitly.</small
+            >
+            <aside><button id="excluded">Cropped limb template</button></aside>
+            <textarea id="anatomy" rows="8"></textarea>
+          </details>
+          <div class="reviewbox">
+            <b>Identity and small-size read</b>
+            <p id="prior"></p>
+            <small
+              >Use the face comparison above. Check the reply at 16 and 20 on
+              both backgrounds. Record what you actually see.</small
+            >
+            <label for="fit">Does it still look like this person?</label
+            ><input
+              id="fit"
+              placeholder="Brows, jaw, asymmetry and outfit match…"
+            />
+            <label for="readout">What reads without the label?</label
+            ><input
+              id="readout"
+              placeholder="I see a wave and a red airplane"
+            />
+            <aside>
+              <button id="box">Mark cue on portrait</button
+              ><button id="drop">Clear box</button>
+            </aside>
+            <p id="cueSize"></p>
+            <label for="exception"
+              >Hidden features, small cue tradeoffs or no box</label
+            ><input
+              id="exception"
+              placeholder="The smile depends on the eyes and cheeks together"
+            />
+            <label
+              >Reviewer recommendation
+              <select id="verdict">
+                <option value="">Open</option>
+                <option value="keep">Keep</option>
+                <option value="revise">Revise</option>
+              </select></label
+            >
+          </div>
+          <label for="notes">Review notes and exceptions</label
+          ><textarea
+            id="notes"
+            rows="3"
+            placeholder="Which features match? What is hidden or needs a revision?"
+          ></textarea>
+          <button id="save" class="primary">Save &amp; audit</button>
+          <p id="issues"></p>
+          <details>
+            <summary>Measured values</summary>
+            <pre id="metrics"></pre>
+          </details>
+          <aside>
+            <button id="anchor">Set anchor</button
+            ><button id="approve" class="primary">Approve version</button
+            ><button id="alt">Use as expression reference</button
+            ><button id="unselect">Unselect</button>
+          </aside>
+          <small
+            >Set anchor also approves this portrait. Replacing or re-marking it
+            clears all selections. Saving changes to a winner reopens its
+            review.</small
+          >
+        </article>
+      </div>
+    </div>
+  </main>
+  <script src="/ui.js"></script>
+</html>

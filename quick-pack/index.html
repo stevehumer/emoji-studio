@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' blob: data: file:; style-src 'self' file:; script-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Quick Pack · Emoji Studio</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="pack.js"></script>
+  </head>
+  <body>
+    <header>
+      <b><span>✳</span> Emoji Studio</b
+      ><small>LOCAL ONLY &nbsp; / &nbsp; NO UPLOADS</small>
+    </header>
+    <main>
+      <section id="intro">
+        <div>
+          <h1>Quick Pack</h1>
+          <p>
+            Turn finished artwork into a set of Slack emoji.<br />Preview at
+            reaction size, then download the whole pack.
+          </p>
+        </div>
+        <div id="sample" aria-label="Example reactions">
+          <img src="../examples/happy.png" alt="A smiling red panda" /><img
+            src="../examples/thanks.png"
+            alt="Red panda with a heart"
+          /><img
+            src="../examples/coffee.png"
+            alt="Red panda drinking coffee"
+          /><img src="../examples/laugh.png" alt="Laughing red panda" />
+        </div>
+      </section>
+      <section class="bar" id="drop">
+        <div>
+          <strong>Drop transparent PNGs here</strong>
+          <p>Up to 100 files. Try the four PNGs in the examples folder.</p>
+        </div>
+        <input
+          type="file"
+          id="files"
+          multiple
+          accept="image/png"
+          hidden
+        /><button id="add">+ Add artwork</button>
+      </section>
+      <div id="notice" role="status"></div>
+      <section class="bar settings">
+        <label
+          >Prefix
+          <input
+            id="prefix"
+            placeholder="e.g. pip"
+            maxlength="40"
+            spellcheck="false"
+            autocomplete="off"
+        /></label>
+        <div>
+          <label
+            >Preview
+            <select id="size">
+              <option>128</option>
+              <option>32</option>
+              <option>24</option>
+              <option>20</option>
+              <option>16</option>
+            </select>
+            px</label
+          >
+          <button id="night" aria-pressed="false">Dark tiles</button>
+          <button id="hide" aria-pressed="false">Hide names</button>
+        </div>
+      </section>
+      <div id="grid"></div>
+      <footer class="bar">
+        <div>
+          <b id="count">No artwork yet</b>
+          <p id="message">
+            Each image will fit a 128 × 128 transparent square.
+          </p>
+        </div>
+        <button class="primary" id="save" disabled>Download ZIP ↓</button>
+      </footer>
+      <p class="note">
+        Your files stay in this tab until you close or refresh it. The ZIP
+        includes rendered PNGs and an offline gallery. Keep your originals
+        separately.
+      </p>
+    </main>
+  </body>
+</html>
