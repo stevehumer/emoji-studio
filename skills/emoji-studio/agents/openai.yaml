@@ -1,0 +1,4 @@
+interface:
+  display_name: "Emoji Studio"
+  short_description: "Plan and review consistent Slack emoji packs"
+  default_prompt: "Use $emoji-studio to compare my reaction artwork with its anchor and prepare a private ballot."

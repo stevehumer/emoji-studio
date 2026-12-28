@@ -1,5 +1,9 @@
 """Build the offline download from an explicit list of public files."""
 
+import base64
+import hashlib
+import json
+import re
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -10,6 +14,25 @@ SAMPLE = ("happy", "coffee", "laugh", "thanks")
 def build(output):
     quick = ROOT / "quick-pack"
     page = (quick / "index.html").read_text(encoding="utf-8")
+    root = ROOT / "examples" / "pip"
+    art = {}
+    for name, record in json.loads(
+        (root / "study.json").read_text(encoding="utf-8")
+    ).items():
+        letter = record["pick"]
+        if not re.fullmatch("[a-z0-9-]+", name) or letter not in ("A", "B"):
+            raise ValueError("Unexpected demo filename")
+        data = (root / f"{name}-{letter.lower()}-proof.png").read_bytes()
+        if hashlib.sha256(data).hexdigest() != record["versions"][letter]["proof"]:
+            raise ValueError("Check the paired proof for " + name)
+        art[name] = base64.b64encode(data).decode("ascii")
+    page, count = re.subn(
+        r'id="samples">\s*\{\}\s*</script>',
+        'id="samples">' + json.dumps(art) + "</script>",
+        page,
+    )
+    if count != 1:
+        raise ValueError("Check Quick Pack sample placeholder")
     files = {"Quick Pack.html": page.replace("../examples/", "examples/").encode()}
     for name in ("style.css", "pack.js"):
         files[name] = (quick / name).read_bytes()

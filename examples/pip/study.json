@@ -1,0 +1,1964 @@
+{
+  "happy": {
+    "meaning": "That’s great news!",
+    "cue": "Open smile",
+    "level": 0,
+    "pick": "A",
+    "reason": "The level gaze makes a reliable reference for every later expression. B has a charming tilt but a little less direct eye contact.",
+    "versions": {
+      "A": {
+        "source": "bc9f3230df1bb919d4c21819db0300c7afd567eb618ef849b5383fa6dd0a012e",
+        "proof": "7379112c3e62291d0c5d6935572a5482c9f0fad64a4fc25e06b01f3d75f83a54",
+        "form": {
+          "pose": "front",
+          "marks": {
+            "crown": [
+              69,
+              7
+            ],
+            "chin": [
+              66,
+              102
+            ],
+            "eyeL": [
+              44,
+              64
+            ],
+            "eyeR": [
+              85,
+              62
+            ],
+            "nose": [
+              66,
+              69
+            ],
+            "lipL": [
+              53,
+              78
+            ],
+            "lipR": [
+              79,
+              77
+            ],
+            "cheekL": [
+              9,
+              79
+            ],
+            "cheekR": [
+              120,
+              77
+            ],
+            "hair": [
+              64,
+              32
+            ],
+            "skin": [
+              39,
+              78
+            ],
+            "fabric": [
+              34,
+              114
+            ]
+          },
+          "anatomy": {},
+          "limbs": "none",
+          "notes": "Portrait crop. No paw contact to check.",
+          "review": {
+            "identity": "Reference. Twin tuft, cream brows, tapered cheek fans, russet ears and mint hood. Nose sits directly over the grin.",
+            "read": "Bright eyes and lifted cheeks carry the open smile even when the tongue disappears.",
+            "box": [
+              51,
+              75,
+              81,
+              95
+            ],
+            "exception": "Bright eyes and lifted cheeks carry the open smile even when the tongue disappears.",
+            "decision": "keep"
+          }
+        }
+      },
+      "B": {
+        "source": "b0416db20937e29095f7b042984632a0aeea5b3185692d54bd48508af6d9bb15",
+        "proof": "d08b9fed70ac0d4401c11a339f688800e4be096af5847e44e3a411549b216e6e",
+        "form": {
+          "pose": "front",
+          "marks": {
+            "crown": [
+              61,
+              6
+            ],
+            "chin": [
+              71,
+              103
+            ],
+            "eyeL": [
+              48,
+              66
+            ],
+            "eyeR": [
+              86,
+              60
+            ],
+            "nose": [
+              71,
+              72
+            ],
+            "lipL": [
+              59,
+              81
+            ],
+            "lipR": [
+              84,
+              77
+            ],
+            "cheekL": [
+              9,
+              83
+            ],
+            "cheekR": [
+              119,
+              73
+            ],
+            "hair": [
+              63,
+              32
+            ],
+            "skin": [
+              40,
+              82
+            ],
+            "fabric": [
+              36,
+              114
+            ]
+          },
+          "anatomy": {},
+          "limbs": "none",
+          "notes": "Portrait crop. No paw contact to check.",
+          "review": {
+            "identity": "The ears, tuft and muzzle turn together. Slightly slimmer cheeks, same mint drawstrings.",
+            "read": "Upbeat head tilt. The eyes and red cheeks still frame the small smile.",
+            "box": [
+              57,
+              76,
+              86,
+              96
+            ],
+            "exception": "Upbeat head tilt. The eyes and red cheeks still frame the small smile.",
+            "decision": ""
+          }
+        }
+      }
+    }
+  },
+  "thanks": {
+    "meaning": "I appreciate you",
+    "cue": "Heart",
+    "level": 2,
+    "pick": "A",
+    "reason": "The two lobes and point stay clear in the center. The glance feels directed at the person who helped. B reads more like a cuddle.",
+    "versions": {
+      "A": {
+        "source": "bdad45a88b4ed43718b25ec8ba992d643cc9678f44c42a84973b0748729ac54c",
+        "proof": "c89436af2a06b018798baac0c2b121b6c9f4be000cf340b7e444f5a023f14cd4",
+        "form": {
+          "pose": "covered",
+          "marks": {
+            "crown": [
+              66,
+              6
+            ],
+            "eyeL": [
+              44,
+              54
+            ],
+            "eyeR": [
+              83,
+              50
+            ],
+            "nose": [
+              65,
+              60
+            ],
+            "lipL": [
+              54,
+              66
+            ],
+            "lipR": [
+              76,
+              65
+            ],
+            "cheekL": [
+              8,
+              71
+            ],
+            "cheekR": [
+              119,
+              64
+            ],
+            "hair": [
+              62,
+              32
+            ],
+            "skin": [
+              34,
+              77
+            ],
+            "fabric": [
+              21,
+              110
+            ]
+          },
+          "anatomy": {
+            "hand_exclusion": "Pip has stylized mitten paws. No human finger stack or extended digit to measure.",
+            "arms": [
+              {
+                "side": "right",
+                "basis": "Right paw curls over the left lobe from the sleeve.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              },
+              {
+                "side": "left",
+                "basis": "Left paw grips the opposite edge clear of the point.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              }
+            ]
+          },
+          "limbs": "hands",
+          "notes": "Right paw curls over the left lobe from the sleeve. Left paw grips the opposite edge clear of the point.",
+          "review": {
+            "identity": "Smiling lower lids and raised muzzle. Heart hides the chin and strings. The sampled sleeve turns into shadow under the paw. The upper hood stays mint.",
+            "read": "Centered red heart survives at 16 px. The expression can also mean love.",
+            "box": [
+              31,
+              71,
+              99,
+              125
+            ],
+            "exception": "",
+            "decision": "keep"
+          }
+        }
+      },
+      "B": {
+        "source": "f9f2b9681dca427f43914d553250d2122853c7642c161abf211f8a8dcf991c0c",
+        "proof": "a0929054942052b7599271d5f368b0ca906f9e2b561758190b64804fd076a414",
+        "form": {
+          "pose": "covered",
+          "marks": {
+            "crown": [
+              63,
+              5
+            ],
+            "eyeL": [
+              42,
+              60
+            ],
+            "eyeR": [
+              83,
+              49
+            ],
+            "nose": [
+              68,
+              64
+            ],
+            "lipL": [
+              55,
+              73
+            ],
+            "lipR": [
+              80,
+              67
+            ],
+            "cheekL": [
+              8,
+              78
+            ],
+            "cheekR": [
+              118,
+              61
+            ],
+            "hair": [
+              63,
+              32
+            ],
+            "skin": [
+              38,
+              83
+            ],
+            "fabric": [
+              28,
+              105
+            ]
+          },
+          "anatomy": {
+            "hand_exclusion": "Pip has stylized mitten paws. No human finger stack or extended digit to measure.",
+            "arms": [
+              {
+                "side": "right",
+                "basis": "Right sleeve reaches across the chest to the near edge.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              },
+              {
+                "side": "left",
+                "basis": "Left paw supports the outer edge.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              }
+            ]
+          },
+          "limbs": "hands",
+          "notes": "Right sleeve reaches across the chest to the near edge. Left paw supports the outer edge.",
+          "review": {
+            "identity": "Closed lid arcs follow the head tilt. The raised heart covers the lower muzzle.",
+            "read": "Hugging a heart. At small sizes the right lobe merges with the blush.",
+            "box": [
+              54,
+              65,
+              115,
+              123
+            ],
+            "exception": "",
+            "decision": ""
+          }
+        }
+      }
+    }
+  },
+  "coffee": {
+    "meaning": "Just watching this unfold",
+    "cue": "Golden mug",
+    "level": 2,
+    "pick": "B",
+    "reason": "Two paws and a higher rim make the sip believable. A is a terrific side-eye, but the mouth stops short of the mug.",
+    "versions": {
+      "A": {
+        "source": "e91cf37fa75ce0a65fa48502ff21e9911cdd703d9cd6b9e9cf29248bc7f75358",
+        "proof": "1f4f1adcb0a6fff00cbe4b89b3993e2607872453066ec9fed9b7916d921893d8",
+        "form": {
+          "pose": "turn",
+          "marks": {
+            "crown": [
+              67,
+              5
+            ],
+            "eyeL": [
+              55,
+              60
+            ],
+            "eyeR": [
+              95,
+              55
+            ],
+            "nose": [
+              73,
+              68
+            ],
+            "cheekL": [
+              11,
+              74
+            ],
+            "cheekR": [
+              118,
+              67
+            ],
+            "hair": [
+              61,
+              30
+            ],
+            "skin": [
+              36,
+              76
+            ],
+            "fabric": [
+              32,
+              95
+            ]
+          },
+          "anatomy": {
+            "hand_exclusion": "Pip has stylized mitten paws. No human finger stack or extended digit to measure.",
+            "arms": [
+              {
+                "side": "right",
+                "basis": "Right paw wraps the handle. A visible gap below the lips suggests a pause.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              }
+            ]
+          },
+          "limbs": "hands",
+          "notes": "Right paw wraps the handle. A visible gap below the lips suggests a pause.",
+          "review": {
+            "identity": "The nose shifts with the glance. The angled brows sharpen the expression. Rim obscures the jaw.",
+            "read": "Skeptical coffee break. Steam is secondary to the yellow mug.",
+            "box": [
+              44,
+              90,
+              99,
+              125
+            ],
+            "exception": "",
+            "decision": ""
+          }
+        }
+      },
+      "B": {
+        "source": "e1594b43843dfdcc71f21d4fa707f75a7c74be9e8e494f000f5a6b9c875dc614",
+        "proof": "c300d525a90f0c104995d0852b040860f242ebaab9ac91af72d3fe2dbdbf15ec",
+        "form": {
+          "pose": "turn",
+          "marks": {
+            "crown": [
+              66,
+              6
+            ],
+            "eyeL": [
+              53,
+              64
+            ],
+            "eyeR": [
+              93,
+              57
+            ],
+            "nose": [
+              72,
+              71
+            ],
+            "cheekL": [
+              11,
+              76
+            ],
+            "cheekR": [
+              116,
+              68
+            ],
+            "hair": [
+              62,
+              30
+            ],
+            "skin": [
+              38,
+              78
+            ],
+            "fabric": [
+              29,
+              99
+            ]
+          },
+          "anatomy": {
+            "hand_exclusion": "Pip has stylized mitten paws. No human finger stack or extended digit to measure.",
+            "arms": [
+              {
+                "side": "right",
+                "basis": "Right paw closes around the handle.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              },
+              {
+                "side": "left",
+                "basis": "Left paw braces the cup wall. Rim reaches the lower lip.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              }
+            ]
+          },
+          "limbs": "hands",
+          "notes": "Right paw closes around the handle. Left paw braces the cup wall. Rim reaches the lower lip.",
+          "review": {
+            "identity": "Rounded brows retain the character. Eyes track right above the raised cup. No reliable chin or lip corners.",
+            "read": "Quietly sipping. Two dark paws leave a yellow center visible against both themes.",
+            "box": [
+              42,
+              88,
+              96,
+              125
+            ],
+            "exception": "",
+            "decision": "keep"
+          }
+        }
+      }
+    }
+  },
+  "laugh": {
+    "meaning": "That cracked me up",
+    "cue": "Laughing mouth",
+    "level": 1,
+    "pick": "B",
+    "reason": "The tear separates laughter from Happy even after the yellow marks get small. A is a cleaner option if the tear feels too strong.",
+    "versions": {
+      "A": {
+        "source": "240a0a09eae29c6aa27aa1e10e5a4b0085e6036ea70925b749eba061486c5ab1",
+        "proof": "8cc960fdc94cba77c4691f90a2309fb99efb4f7f3ea1dc1c75dbe312ad2bc75d",
+        "form": {
+          "pose": "expression",
+          "marks": {
+            "crown": [
+              65,
+              13
+            ],
+            "chin": [
+              68,
+              98
+            ],
+            "eyeL": [
+              45,
+              62
+            ],
+            "eyeR": [
+              84,
+              55
+            ],
+            "nose": [
+              68,
+              65
+            ],
+            "lipL": [
+              54,
+              74
+            ],
+            "lipR": [
+              81,
+              69
+            ],
+            "cheekL": [
+              13,
+              78
+            ],
+            "cheekR": [
+              113,
+              67
+            ],
+            "hair": [
+              62,
+              34
+            ],
+            "skin": [
+              38,
+              77
+            ],
+            "fabric": [
+              36,
+              108
+            ]
+          },
+          "anatomy": {},
+          "limbs": "none",
+          "notes": "Portrait crop. No paw contact to check.",
+          "review": {
+            "identity": "Wider crop leaves room for sound marks. Closed lids stand in for pupils. Broad muzzle is intact.",
+            "read": "Open laugh carried by arched lids and the wide mouth. Outer ticks are tiny at 16.",
+            "box": [
+              53,
+              68,
+              82,
+              94
+            ],
+            "exception": "Open laugh carried by arched lids and the wide mouth. Outer ticks are tiny at 16.",
+            "decision": ""
+          }
+        }
+      },
+      "B": {
+        "source": "c7c9601ebd8bbc9c610976755d525cfdd21a58e5e9e5a6f4ec4a0aeadd8b7f71",
+        "proof": "91b0cc2ba201c753aa6dad8c6a8990ab6623cb1031b9d19a7ed9eb4935971411",
+        "form": {
+          "pose": "expression",
+          "marks": {
+            "crown": [
+              64,
+              10
+            ],
+            "chin": [
+              66,
+              100
+            ],
+            "eyeL": [
+              43,
+              62
+            ],
+            "eyeR": [
+              85,
+              56
+            ],
+            "nose": [
+              65,
+              65
+            ],
+            "lipL": [
+              51,
+              74
+            ],
+            "lipR": [
+              80,
+              69
+            ],
+            "cheekL": [
+              12,
+              78
+            ],
+            "cheekR": [
+              115,
+              68
+            ],
+            "hair": [
+              62,
+              32
+            ],
+            "skin": [
+              38,
+              78
+            ],
+            "fabric": [
+              36,
+              111
+            ]
+          },
+          "anatomy": {},
+          "limbs": "none",
+          "notes": "Portrait crop. No paw contact to check.",
+          "review": {
+            "identity": "Same cheek edges and cream brows. The raised smile compresses the eye area. Lid centers approximate the eye line.",
+            "read": "Laughing hard. Blue stays visible as a dot at 16 and becomes a tear at 24.",
+            "box": [
+              49,
+              67,
+              82,
+              95
+            ],
+            "exception": "",
+            "decision": "keep"
+          }
+        }
+      }
+    }
+  },
+  "wave": {
+    "meaning": "Hi there",
+    "cue": "Raised paw",
+    "level": 1,
+    "pick": "A",
+    "reason": "Open eyes and a high pink pad give the clearest hello. B feels more like a happy goodbye.",
+    "versions": {
+      "A": {
+        "source": "d83e9a4bdcb219913d601677590fcfd01d71fd1270e68cd564043a07277de7b2",
+        "proof": "e3cfa87631bb2922871e875f0810e7cc31e3f4081c11e05f52c30486d9041bbf",
+        "form": {
+          "pose": "action",
+          "marks": {
+            "crown": [
+              60,
+              10
+            ],
+            "chin": [
+              59,
+              101
+            ],
+            "eyeL": [
+              40,
+              61
+            ],
+            "eyeR": [
+              77,
+              57
+            ],
+            "nose": [
+              59,
+              66
+            ],
+            "lipL": [
+              49,
+              74
+            ],
+            "lipR": [
+              72,
+              71
+            ],
+            "cheekL": [
+              7,
+              76
+            ],
+            "hair": [
+              58,
+              34
+            ],
+            "skin": [
+              30,
+              76
+            ],
+            "fabric": [
+              33,
+              111
+            ]
+          },
+          "anatomy": {
+            "hand_exclusion": "Pip has stylized mitten paws. No human finger stack or extended digit to measure.",
+            "arms": [
+              {
+                "side": "left",
+                "basis": "Left forepaw faces out. Three toe pads and one central pad sit above the mint cuff.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              }
+            ]
+          },
+          "limbs": "hands",
+          "notes": "Left forepaw faces out. Three toe pads and one central pad sit above the mint cuff.",
+          "review": {
+            "identity": "Direct eyes, matching muzzle and slightly offset tuft. Raised paw interrupts the right cheek contour. Compare against Idea. The raised pad sits well below its yellow bulb.",
+            "read": "A raised paw and gold motion lines. The pink pad stays distinct as the small toes merge.",
+            "box": [
+              80,
+              70,
+              114,
+              104
+            ],
+            "exception": "",
+            "decision": "keep"
+          }
+        }
+      },
+      "B": {
+        "source": "c2cf07209e666391b42ad667c33cb41f093e1490204dfc451370e5dbd3776f0a",
+        "proof": "cbcb99bfac1568ee41794e790e7a479cfd80c8165f8c334f945c0089c54fb380",
+        "form": {
+          "pose": "action",
+          "marks": {
+            "crown": [
+              57,
+              9
+            ],
+            "chin": [
+              65,
+              94
+            ],
+            "eyeL": [
+              41,
+              60
+            ],
+            "eyeR": [
+              77,
+              49
+            ],
+            "nose": [
+              61,
+              64
+            ],
+            "lipL": [
+              51,
+              73
+            ],
+            "lipR": [
+              73,
+              66
+            ],
+            "cheekL": [
+              13,
+              81
+            ],
+            "cheekR": [
+              106,
+              56
+            ],
+            "hair": [
+              56,
+              32
+            ],
+            "skin": [
+              35,
+              78
+            ],
+            "fabric": [
+              40,
+              110
+            ]
+          },
+          "anatomy": {
+            "hand_exclusion": "Pip has stylized mitten paws. No human finger stack or extended digit to measure.",
+            "arms": [
+              {
+                "side": "left",
+                "basis": "Raised left paw is continuous with the sleeve, with all pads facing out.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              }
+            ]
+          },
+          "limbs": "hands",
+          "notes": "Raised left paw is continuous with the sleeve, with all pads facing out.",
+          "review": {
+            "identity": "Closed lid centers follow the stronger tilt. Compact hood and cheeks.",
+            "read": "Cheery farewell. Blue motion arcs lose some contrast on dark tiles.",
+            "box": [
+              81,
+              68,
+              116,
+              103
+            ],
+            "exception": "",
+            "decision": ""
+          }
+        }
+      }
+    }
+  },
+  "yes": {
+    "meaning": "Approved, ship it",
+    "cue": "Green check",
+    "level": 2,
+    "pick": "A",
+    "reason": "The freestanding check takes up more width and the paws sell the joke. The white tick in B gets small at 16.",
+    "versions": {
+      "A": {
+        "source": "834a93b3e153939dbf20ca0a01258c8b1d29da4e301f32817fe4c9f5577d0b60",
+        "proof": "2a9dcbdb1c0cf0862ea1ee9931046eed451cdfb3bdb3e069e1cd5226247d8113",
+        "form": {
+          "pose": "covered",
+          "marks": {
+            "crown": [
+              65,
+              6
+            ],
+            "chin": [
+              62,
+              87
+            ],
+            "eyeL": [
+              44,
+              54
+            ],
+            "eyeR": [
+              80,
+              49
+            ],
+            "nose": [
+              68,
+              58
+            ],
+            "lipL": [
+              56,
+              65
+            ],
+            "lipR": [
+              78,
+              62
+            ],
+            "cheekL": [
+              11,
+              70
+            ],
+            "cheekR": [
+              119,
+              61
+            ],
+            "hair": [
+              61,
+              31
+            ],
+            "skin": [
+              33,
+              73
+            ],
+            "fabric": [
+              28,
+              93
+            ]
+          },
+          "anatomy": {
+            "hand_exclusion": "Pip has stylized mitten paws. No human finger stack or extended digit to measure.",
+            "arms": [
+              {
+                "side": "right",
+                "basis": "Right paw wraps the short stroke.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              },
+              {
+                "side": "left",
+                "basis": "Left paw wraps the long stroke below its tip.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              }
+            ]
+          },
+          "limbs": "hands",
+          "notes": "Right paw wraps the short stroke. Left paw wraps the long stroke below its tip.",
+          "review": {
+            "identity": "Raised cheeks and short curved mouth mirror Thanks. The hoodie is mostly behind the check. Compare against Thanks. The long green diagonal breaks the similar pose.",
+            "read": "Strong green tick. The silhouette does the work even when the eyes soften.",
+            "box": [
+              34,
+              64,
+              107,
+              125
+            ],
+            "exception": "",
+            "decision": "keep"
+          }
+        }
+      },
+      "B": {
+        "source": "28824410f3f85145fac9245f13a2862b89167317ca514c1be1f97cdb9e85b05e",
+        "proof": "e9b03e74f82000e046de880055c592de51d70dca1810568e55b92e27e30b3451",
+        "form": {
+          "pose": "covered",
+          "marks": {
+            "crown": [
+              62,
+              6
+            ],
+            "eyeL": [
+              49,
+              52
+            ],
+            "eyeR": [
+              84,
+              45
+            ],
+            "nose": [
+              67,
+              54
+            ],
+            "lipL": [
+              57,
+              62
+            ],
+            "lipR": [
+              78,
+              57
+            ],
+            "cheekL": [
+              15,
+              67
+            ],
+            "cheekR": [
+              115,
+              57
+            ],
+            "hair": [
+              63,
+              31
+            ],
+            "skin": [
+              41,
+              69
+            ],
+            "fabric": [
+              33,
+              86
+            ]
+          },
+          "anatomy": {
+            "hand_exclusion": "Pip has stylized mitten paws. No human finger stack or extended digit to measure.",
+            "arms": [
+              {
+                "side": "right",
+                "basis": "Right paw wraps the lower left of the disk.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              },
+              {
+                "side": "left",
+                "basis": "Left paw holds the other edge clear of the white mark.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              }
+            ]
+          },
+          "limbs": "hands",
+          "notes": "Right paw wraps the lower left of the disk. Left paw holds the other edge clear of the white mark.",
+          "review": {
+            "identity": "One closed lid and a smaller face leave room for the badge. Chin is hidden.",
+            "read": "White check on green. Can look like a green ball at first glance.",
+            "box": [
+              52,
+              84,
+              91,
+              117
+            ],
+            "exception": "",
+            "decision": ""
+          }
+        }
+      }
+    }
+  },
+  "thinking": {
+    "meaning": "Let me think about that",
+    "cue": "Thinking pose",
+    "level": 1,
+    "pick": "B",
+    "reason": "The purple question mark survives reduction. A has more subtle acting, but the skeptical gaze competes with Coffee.",
+    "versions": {
+      "A": {
+        "source": "a88246602b84b5b51fa96688c7872dabf175233b75169bb4265156480e13f827",
+        "proof": "4b815576195445b15d78c7965428b643f53a947295d12288dbef6124414dce65",
+        "form": {
+          "pose": "turn",
+          "marks": {
+            "crown": [
+              66,
+              6
+            ],
+            "eyeL": [
+              55,
+              59
+            ],
+            "eyeR": [
+              92,
+              50
+            ],
+            "nose": [
+              72,
+              68
+            ],
+            "cheekL": [
+              9,
+              79
+            ],
+            "cheekR": [
+              119,
+              65
+            ],
+            "hair": [
+              61,
+              30
+            ],
+            "skin": [
+              38,
+              78
+            ],
+            "fabric": [
+              33,
+              102
+            ]
+          },
+          "anatomy": {
+            "hand_exclusion": "Pip has stylized mitten paws. No human finger stack or extended digit to measure.",
+            "arms": [
+              {
+                "side": "right",
+                "basis": "Right paw extends along the underside of the muzzle. Wrist is under the chin.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              }
+            ]
+          },
+          "limbs": "hands",
+          "notes": "Right paw extends along the underside of the muzzle. Wrist is under the chin.",
+          "review": {
+            "identity": "Asymmetric brow and shifted muzzle follow the gaze. Paw hides chin, pursed mouth has no corners.",
+            "read": "Considering or doubtful. The chin rest is clearer at 24 than at 16.",
+            "box": [
+              50,
+              85,
+              82,
+              115
+            ],
+            "exception": "",
+            "decision": ""
+          }
+        }
+      },
+      "B": {
+        "source": "91ffd3f9b416988aa7a51aa8cd3c9a7560d5e827b52a3afffe1ef9ef97acc5bb",
+        "proof": "33a05215c8be8a9abfcc1b4ef42962d0d87572cc949f08fd1744e2a1a0cc4482",
+        "form": {
+          "pose": "turn",
+          "marks": {
+            "crown": [
+              53,
+              8
+            ],
+            "eyeL": [
+              48,
+              59
+            ],
+            "eyeR": [
+              81,
+              51
+            ],
+            "nose": [
+              66,
+              65
+            ],
+            "cheekL": [
+              10,
+              80
+            ],
+            "cheekR": [
+              112,
+              62
+            ],
+            "hair": [
+              58,
+              30
+            ],
+            "skin": [
+              37,
+              77
+            ],
+            "fabric": [
+              35,
+              115
+            ]
+          },
+          "anatomy": {
+            "hand_exclusion": "Pip has stylized mitten paws. No human finger stack or extended digit to measure.",
+            "arms": [
+              {
+                "side": "right",
+                "basis": "Right cuff follows the upward paw into the chin. The question mark floats clear of the grip.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              }
+            ]
+          },
+          "limbs": "hands",
+          "notes": "Right cuff follows the upward paw into the chin. The question mark floats clear of the grip.",
+          "review": {
+            "identity": "Turned up pupils and brows. The lifted paw obscures the chin and the tiny mouth is pursed.",
+            "read": "Questioning and thinking. Purple hook stays visible, though the dot can merge.",
+            "box": [
+              91,
+              7,
+              123,
+              56
+            ],
+            "exception": "",
+            "decision": "keep"
+          }
+        }
+      }
+    }
+  },
+  "idea": {
+    "meaning": "I have an idea",
+    "cue": "Light bulb",
+    "level": 1,
+    "pick": "A",
+    "reason": "A bright bulb beside the temple reads faster than a small object near the hoodie. B can look like a trophy.",
+    "versions": {
+      "A": {
+        "source": "4082fb69621977d01f24291c911dea1071c731250d63037a831c553c2e3f747d",
+        "proof": "212d042500e23d4a67e6bfbb9b75ee021c4543b9a13b43bb2792155a08e0afe1",
+        "form": {
+          "pose": "expression",
+          "marks": {
+            "crown": [
+              56,
+              10
+            ],
+            "chin": [
+              61,
+              99
+            ],
+            "eyeL": [
+              41,
+              60
+            ],
+            "eyeR": [
+              77,
+              55
+            ],
+            "nose": [
+              59,
+              65
+            ],
+            "lipL": [
+              48,
+              74
+            ],
+            "lipR": [
+              71,
+              69
+            ],
+            "cheekL": [
+              7,
+              77
+            ],
+            "cheekR": [
+              108,
+              68
+            ],
+            "hair": [
+              58,
+              32
+            ],
+            "skin": [
+              31,
+              79
+            ],
+            "fabric": [
+              31,
+              111
+            ]
+          },
+          "anatomy": {},
+          "limbs": "none",
+          "notes": "Portrait crop. No paw contact to check.",
+          "review": {
+            "identity": "Same two tufts and bright eyes. The bulb overlaps one ear, clear of the pupil.",
+            "read": "A flash of inspiration. The yellow globe registers even when the screw threads vanish.",
+            "box": [
+              85,
+              26,
+              114,
+              62
+            ],
+            "exception": "",
+            "decision": "keep"
+          }
+        }
+      },
+      "B": {
+        "source": "300ee59ebda1c9f2b86f77409fba1355472ec734faed81ea55d77060ffcdc57c",
+        "proof": "35c0baa4d3fe8fbe1d1d3415a9378b6cc808f312cd443741ded92358f89bb3fb",
+        "form": {
+          "pose": "covered",
+          "marks": {
+            "crown": [
+              63,
+              5
+            ],
+            "eyeL": [
+              48,
+              53
+            ],
+            "eyeR": [
+              80,
+              53
+            ],
+            "nose": [
+              64,
+              58
+            ],
+            "lipL": [
+              53,
+              64
+            ],
+            "lipR": [
+              75,
+              64
+            ],
+            "cheekL": [
+              16,
+              68
+            ],
+            "cheekR": [
+              113,
+              68
+            ],
+            "hair": [
+              63,
+              30
+            ],
+            "skin": [
+              40,
+              72
+            ],
+            "fabric": [
+              37,
+              91
+            ]
+          },
+          "anatomy": {
+            "hand_exclusion": "Pip has stylized mitten paws. No human finger stack or extended digit to measure.",
+            "arms": [
+              {
+                "side": "right",
+                "basis": "Right paw holds the screw base.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              },
+              {
+                "side": "left",
+                "basis": "Left paw sits opposite on the base.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              }
+            ]
+          },
+          "limbs": "hands",
+          "notes": "Right paw holds the screw base. Left paw sits opposite on the base.",
+          "review": {
+            "identity": "Centered face. Higher eye row and hidden chin accommodate the prop.",
+            "read": "Presenting a glowing object. Filament only resolves at larger sizes.",
+            "box": [
+              46,
+              77,
+              82,
+              123
+            ],
+            "exception": "",
+            "decision": ""
+          }
+        }
+      }
+    }
+  },
+  "oops": {
+    "meaning": "My mistake",
+    "cue": "Embarrassment",
+    "level": 1,
+    "pick": "B",
+    "reason": "The facepalm changes the silhouette at a glance. A looks nervous, and its human teeth are a departure for Pip.",
+    "versions": {
+      "A": {
+        "source": "f556bf2ae26689aedb587a04eda5e421b6a6e546095fccb8642b7a627f6ece77",
+        "proof": "732e03ad4b56205422be779eeca75067340351d5fb2271591cd75915cd6329b3",
+        "form": {
+          "pose": "expression",
+          "marks": {
+            "crown": [
+              67,
+              6
+            ],
+            "chin": [
+              64,
+              99
+            ],
+            "eyeL": [
+              44,
+              60
+            ],
+            "eyeR": [
+              82,
+              60
+            ],
+            "nose": [
+              65,
+              70
+            ],
+            "lipL": [
+              49,
+              81
+            ],
+            "lipR": [
+              83,
+              80
+            ],
+            "cheekL": [
+              9,
+              79
+            ],
+            "cheekR": [
+              118,
+              79
+            ],
+            "hair": [
+              61,
+              30
+            ],
+            "skin": [
+              37,
+              77
+            ],
+            "fabric": [
+              33,
+              112
+            ]
+          },
+          "anatomy": {},
+          "limbs": "none",
+          "notes": "Portrait crop. No paw contact to check.",
+          "review": {
+            "identity": "Familiar ears and angled brows, but segmented teeth change the usual simple mouth.",
+            "read": "A nervous grimace. The sweat bead and peaked brows support the thin mouth.",
+            "box": [
+              47,
+              76,
+              85,
+              90
+            ],
+            "exception": "A nervous grimace. The sweat bead and peaked brows support the thin mouth.",
+            "decision": ""
+          }
+        }
+      },
+      "B": {
+        "source": "012c4631a6de9c8fceade0d1818556ce54e3da92358e2e7cef9089103cdf8d89",
+        "proof": "335456e32b2d511380fa524ad206b47d61cf24e32da2aa62e1605970111aa3ee",
+        "form": {
+          "pose": "covered",
+          "marks": {
+            "crown": [
+              67,
+              6
+            ],
+            "chin": [
+              60,
+              100
+            ],
+            "eyeR": [
+              80,
+              66
+            ],
+            "nose": [
+              60,
+              78
+            ],
+            "cheekR": [
+              116,
+              82
+            ],
+            "hair": [
+              63,
+              32
+            ],
+            "skin": [
+              86,
+              82
+            ],
+            "fabric": [
+              25,
+              96
+            ]
+          },
+          "anatomy": {
+            "hand_exclusion": "Pip has stylized mitten paws. No human finger stack or extended digit to measure.",
+            "arms": [
+              {
+                "side": "right",
+                "basis": "Right cuff follows the raised paw onto the forehead, covering the eye.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              }
+            ]
+          },
+          "limbs": "hands",
+          "notes": "Right cuff follows the raised paw onto the forehead, covering the eye.",
+          "review": {
+            "identity": "Paw hides one eye, brow and cheek. The remaining brow, muzzle, tuft and ears carry identity.",
+            "read": "Facepalm. The large paw reads before the little sweat drop or ticks.",
+            "box": [
+              18,
+              39,
+              56,
+              83
+            ],
+            "exception": "",
+            "decision": "keep"
+          }
+        }
+      }
+    }
+  },
+  "popcorn": {
+    "meaning": "I’m here for this thread",
+    "cue": "Striped popcorn tub",
+    "level": 2,
+    "pick": "B",
+    "reason": "The centered stripes and visible popcorn mound stay legible. A has a great chewing pose, but the loose kernel crowds the mouth.",
+    "versions": {
+      "A": {
+        "source": "7a4f094d755c298261d6f52a44b724acf63268cbf53d26305da1d0630b74d32f",
+        "proof": "c82ff2f22af6c79ab5715aae0ed9d50c7ad4ae1577808fc7078aae3bf51ecaa2",
+        "form": {
+          "pose": "covered",
+          "marks": {
+            "crown": [
+              65,
+              6
+            ],
+            "eyeL": [
+              46,
+              53
+            ],
+            "eyeR": [
+              79,
+              51
+            ],
+            "nose": [
+              68,
+              61
+            ],
+            "cheekL": [
+              10,
+              68
+            ],
+            "cheekR": [
+              119,
+              65
+            ],
+            "hair": [
+              61,
+              30
+            ],
+            "skin": [
+              36,
+              72
+            ],
+            "fabric": [
+              26,
+              102
+            ]
+          },
+          "anatomy": {
+            "hand_exclusion": "Pip has stylized mitten paws. No human finger stack or extended digit to measure.",
+            "arms": [
+              {
+                "side": "right",
+                "basis": "Right paw brings one kernel toward the mouth.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              },
+              {
+                "side": "left",
+                "basis": "Left paw supports the tub below its rim.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              }
+            ]
+          },
+          "limbs": "hands",
+          "notes": "Right paw brings one kernel toward the mouth. Left paw supports the tub below its rim.",
+          "review": {
+            "identity": "Puffed muzzle and pursed mouth. Paw and kernels hide the lower face.",
+            "read": "Eating a snack. A single kernel blends into the cream muzzle.",
+            "box": [
+              44,
+              81,
+              102,
+              125
+            ],
+            "exception": "",
+            "decision": ""
+          }
+        }
+      },
+      "B": {
+        "source": "d1fd29d25b7d3441ffebf35663ca72760fe84db0e6c1bdb4bcb306cb17e7fe18",
+        "proof": "368bb56d299ff03232b559e541312eb4d627f35802c8adcb20ac978e00a5724b",
+        "form": {
+          "pose": "covered",
+          "marks": {
+            "crown": [
+              63,
+              6
+            ],
+            "eyeL": [
+              47,
+              54
+            ],
+            "eyeR": [
+              81,
+              54
+            ],
+            "nose": [
+              64,
+              62
+            ],
+            "lipL": [
+              53,
+              68
+            ],
+            "lipR": [
+              75,
+              68
+            ],
+            "cheekL": [
+              10,
+              70
+            ],
+            "cheekR": [
+              118,
+              70
+            ],
+            "hair": [
+              63,
+              31
+            ],
+            "skin": [
+              35,
+              73
+            ],
+            "fabric": [
+              26,
+              93
+            ]
+          },
+          "anatomy": {
+            "hand_exclusion": "Pip has stylized mitten paws. No human finger stack or extended digit to measure.",
+            "arms": [
+              {
+                "side": "right",
+                "basis": "Right paw wraps one side of the tub below the popcorn.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              },
+              {
+                "side": "left",
+                "basis": "Left paw meets the opposite side at the same height.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              }
+            ]
+          },
+          "limbs": "hands",
+          "notes": "Right paw wraps one side of the tub below the popcorn. Left paw meets the opposite side at the same height.",
+          "review": {
+            "identity": "Broad eyes have an extra catchlight. The centered tub hides the bottom of the muzzle. The closer pupils focus on the tub. Check against Happy if that feels too young.",
+            "read": "Popcorn at the ready. Stripes remain visible without relying on individual kernels.",
+            "box": [
+              32,
+              77,
+              95,
+              125
+            ],
+            "exception": "",
+            "decision": "keep"
+          }
+        }
+      }
+    }
+  },
+  "this-is-fine": {
+    "meaning": "Everything is under control, obviously",
+    "cue": "Fire around coffee",
+    "level": 3,
+    "pick": "A",
+    "reason": "The flat mouth against the flames is the joke. B looks genuinely cozy, especially when the fire shrinks.",
+    "versions": {
+      "A": {
+        "source": "ff55146598675c8aea96af96c6321e1c20944bd9e2504feb7abaa7bccbb7d325",
+        "proof": "037a9d0e85a4d4347b9cc6d6074ae6a92a58eef5fda77fa35c7990f0fe28248e",
+        "form": {
+          "pose": "expression",
+          "marks": {
+            "crown": [
+              68,
+              8
+            ],
+            "chin": [
+              69,
+              88
+            ],
+            "eyeL": [
+              53,
+              55
+            ],
+            "eyeR": [
+              79,
+              55
+            ],
+            "nose": [
+              68,
+              63
+            ],
+            "lipL": [
+              64,
+              75
+            ],
+            "lipR": [
+              72,
+              75
+            ],
+            "cheekL": [
+              18,
+              75
+            ],
+            "cheekR": [
+              110,
+              75
+            ],
+            "hair": [
+              64,
+              33
+            ],
+            "skin": [
+              40,
+              70
+            ],
+            "fabric": [
+              33,
+              93
+            ]
+          },
+          "anatomy": {
+            "hand_exclusion": "Pip has stylized mitten paws. No human finger stack or extended digit to measure.",
+            "arms": [
+              {
+                "side": "right",
+                "basis": "Right paw hooks the handle.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              },
+              {
+                "side": "left",
+                "basis": "Left paw braces the mug. Flames are behind both sleeves.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              }
+            ]
+          },
+          "limbs": "hands",
+          "notes": "Right paw hooks the handle. Left paw braces the mug. Flames are behind both sleeves.",
+          "review": {
+            "identity": "Smaller face makes room for the scene. Half lids, close pupils and a straight line deliberately flatten the expression. The two wide flame columns justify the narrower crop.",
+            "read": "Deadpan in a fire. One flame is measured. The matching flame separates this from Coffee.",
+            "box": [
+              3,
+              53,
+              30,
+              116
+            ],
+            "exception": "",
+            "decision": "keep"
+          }
+        }
+      },
+      "B": {
+        "source": "5af5f0fa08ed060a435dcdcd332a045fb1231678a056a5785062e405f35adab8",
+        "proof": "48e316a133e04013ab1121035c842b11cca555945de9990ca5fa46e00ed88ba9",
+        "form": {
+          "pose": "expression",
+          "marks": {
+            "crown": [
+              66,
+              9
+            ],
+            "chin": [
+              68,
+              90
+            ],
+            "eyeL": [
+              47,
+              61
+            ],
+            "eyeR": [
+              86,
+              58
+            ],
+            "nose": [
+              68,
+              64
+            ],
+            "lipL": [
+              61,
+              73
+            ],
+            "lipR": [
+              76,
+              71
+            ],
+            "cheekL": [
+              15,
+              76
+            ],
+            "cheekR": [
+              115,
+              73
+            ],
+            "hair": [
+              64,
+              32
+            ],
+            "skin": [
+              39,
+              71
+            ],
+            "fabric": [
+              36,
+              94
+            ]
+          },
+          "anatomy": {
+            "hand_exclusion": "Pip has stylized mitten paws. No human finger stack or extended digit to measure.",
+            "arms": [
+              {
+                "side": "right",
+                "basis": "Right paw closes over the handle. Steam rises in front of the muzzle.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              }
+            ]
+          },
+          "limbs": "hands",
+          "notes": "Right paw closes over the handle. Steam rises in front of the muzzle.",
+          "review": {
+            "identity": "Closed lids stand in for pupils. Cream cheeks and soft smile echo Thanks.",
+            "read": "Relaxing in the heat. The isolated flame tips are small, and the smile softens the irony.",
+            "box": [
+              3,
+              46,
+              31,
+              117
+            ],
+            "exception": "",
+            "decision": ""
+          }
+        }
+      }
+    }
+  },
+  "snooze": {
+    "meaning": "Calling it a night",
+    "cue": "Sleeping pose",
+    "level": 2,
+    "pick": "A",
+    "reason": "The lavender pillow makes a second readable shape if the Zs vanish. B has larger letters but less of a bedtime silhouette.",
+    "versions": {
+      "A": {
+        "source": "debba8d8f53326146d8c8d333c44a802fd842c8f1a712808f3783d8be426ad64",
+        "proof": "5ea20957f839f9946a62b3a9df0076e7b6eddb653e2336630ef1de8ae6fe5c63",
+        "form": {
+          "pose": "action",
+          "marks": {
+            "crown": [
+              48,
+              13
+            ],
+            "eyeL": [
+              43,
+              74
+            ],
+            "eyeR": [
+              79,
+              60
+            ],
+            "nose": [
+              66,
+              70
+            ],
+            "cheekL": [
+              12,
+              89
+            ],
+            "cheekR": [
+              103,
+              52
+            ],
+            "hair": [
+              60,
+              36
+            ],
+            "skin": [
+              39,
+              82
+            ],
+            "fabric": [
+              95,
+              86
+            ]
+          },
+          "anatomy": {
+            "hand_exclusion": "Pip has stylized mitten paws. No human finger stack or extended digit to measure.",
+            "arms": [
+              {
+                "side": "right",
+                "basis": "Right paw rests by the cheek, sleeve hidden behind pillow.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              },
+              {
+                "side": "left",
+                "basis": "Left sleeve runs into the foreground paw on the pillow.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              }
+            ]
+          },
+          "limbs": "hands",
+          "notes": "Right paw rests by the cheek, sleeve hidden behind pillow. Left sleeve runs into the foreground paw on the pillow.",
+          "review": {
+            "identity": "Lid centers follow the sloping ears. Pillow hides the chin. Rounded mouth and low muzzle show relaxed breathing.",
+            "read": "Asleep on a pillow. The lavender base and shut eyes carry it even if the Zs merge.",
+            "box": [
+              4,
+              83,
+              124,
+              124
+            ],
+            "exception": "",
+            "decision": "keep"
+          }
+        }
+      },
+      "B": {
+        "source": "26df6dd94a7165b5491a901211b825d15b6b0580b09d249f30c1a71579a86168",
+        "proof": "10569fc17189317e7c5dc88d8bb5f0a470792d68ca9a47a1efee4bf7a3488944",
+        "form": {
+          "pose": "action",
+          "marks": {
+            "crown": [
+              57,
+              9
+            ],
+            "chin": [
+              71,
+              100
+            ],
+            "eyeL": [
+              43,
+              68
+            ],
+            "eyeR": [
+              80,
+              57
+            ],
+            "nose": [
+              65,
+              70
+            ],
+            "cheekL": [
+              12,
+              84
+            ],
+            "cheekR": [
+              111,
+              61
+            ],
+            "hair": [
+              58,
+              32
+            ],
+            "skin": [
+              35,
+              82
+            ],
+            "fabric": [
+              34,
+              111
+            ]
+          },
+          "anatomy": {
+            "hand_exclusion": "Pip has stylized mitten paws. No human finger stack or extended digit to measure.",
+            "arms": [
+              {
+                "side": "right",
+                "basis": "Right paw supports the cheek from below.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              },
+              {
+                "side": "left",
+                "basis": "Left paw overlaps the right under the muzzle.",
+                "exclusion": "The bust crop hides the elbow or shoulder joint. Check sleeve continuity visually.",
+                "bend_expected": false
+              }
+            ]
+          },
+          "limbs": "hands",
+          "notes": "Right paw supports the cheek from below. Left paw overlaps the right under the muzzle.",
+          "review": {
+            "identity": "Closed lid centers track the tilt. Rounded mouth sits below the nose. One ear is partly under the Zs.",
+            "read": "Dozing upright. The large blue letters carry the meaning more than the folded paws.",
+            "box": [
+              83,
+              5,
+              123,
+              48
+            ],
+            "exception": "",
+            "decision": ""
+          }
+        }
+      }
+    }
+  }
+}

@@ -10,6 +10,7 @@ import json
 import os
 import re
 import secrets
+import sys
 import tempfile
 import time
 import webbrowser
@@ -33,7 +34,7 @@ HOME = (
     .expanduser()
     .resolve()
 )
-PRESETS = json.loads((ROOT / "presets.json").read_text())
+PRESETS = json.loads((ROOT / "presets.json").read_text(encoding="utf-8"))
 
 
 def require(ok, message):
@@ -70,18 +71,20 @@ def save(p, event):
     f = folder(p["name"]) / "project.json"
     if f.exists():
         require(
-            json.loads(f.read_text())["revision"] == p["revision"],
+            json.loads(f.read_text(encoding="utf-8"))["revision"] == p["revision"],
             "Project changed. Reload before saving.",
         )
     p["revision"] += 1
     p["history"].append([time.strftime("%Y-%m-%d %H:%M:%S"), event])
     tmp = f.with_suffix(".tmp")
-    tmp.write_text(json.dumps(p, indent=2, ensure_ascii=False, allow_nan=False))
+    tmp.write_text(
+        json.dumps(p, indent=2, ensure_ascii=False, allow_nan=False), encoding="utf-8"
+    )
     tmp.replace(f)
 
 
 def read(name):
-    p = json.loads((folder(name) / "project.json").read_text())
+    p = json.loads((folder(name) / "project.json").read_text(encoding="utf-8"))
     require(p["name"] == name, "Project key mismatch")
     return p
 
@@ -178,7 +181,7 @@ def set_plan(p, n, plan, persist=True):
             isinstance(plan.get(a), str), "Provide meaning, cue and an optional peer."
         )
     require(
-        type(plan["level"]) == int and 0 <= plan["level"] <= 3,
+        type(plan["level"]) is int and 0 <= plan["level"] <= 3,
         "Use a level from 0 to 3.",
     )
     require(
@@ -269,7 +272,7 @@ def alternate(p):
         return next(
             (
                 i
-                for i in json.loads(location.read_text()).values()
+                for i in json.loads(location.read_text(encoding="utf-8")).values()
                 if i["id"] == s["id"]
             ),
             None,
@@ -277,6 +280,7 @@ def alternate(p):
 
 
 def audit(p):
+    reference = p["anchor"] or p.get("study_reference")
     results = {}
     items = {}
     for k, i in p["items"].items():
@@ -322,7 +326,7 @@ def audit(p):
         def get(self, k, default=None):
             return super().get(p["selections"].get(k, k), default)
 
-    check(Peers(items), p["anchor"], p["limits"])
+    check(Peers(items), reference, p["limits"])
     alt = alternate(p)
     second = {}
     if alt:
@@ -330,8 +334,8 @@ def audit(p):
     for k in results:
         c.compare_pose(results[k], p["items"][k], None)
     for k, row in results.items():
-        if p["anchor"] and k != p["anchor"]:
-            c.compare_pose(row, p["items"][k], results[p["anchor"]])
+        if reference and k != reference:
+            c.compare_pose(row, p["items"][k], results[reference])
         if second:
             for metric in ("eye_face", "mouth_face", "lower_face", "jaw_face"):
                 if metric in row and second.get(metric):
@@ -382,7 +386,7 @@ def edit(p, key, form):
             entry.setdefault("peer_sha", p["selections"][entry["peer"]])
     for arm in a.get("arms", []):
         require(
-            type(arm.get("bend_expected")) == bool, "Record bend_expected for each arm"
+            type(arm.get("bend_expected")) is bool, "Record bend_expected for each arm"
         )
 
     for entry in (
@@ -425,6 +429,9 @@ def edit(p, key, form):
         return
     if key in p.get("prior_winners", []):
         p["prior_winners"].remove(key)
+    recs = p.get("recommendations", {})
+    if recs.get(i["name"], {}).get("key") == key:
+        del recs[i["name"]]
     i.update(updates)
     if key == p["anchor"]:
         p["anchor"] = None
@@ -433,6 +440,18 @@ def edit(p, key, form):
         del p["selections"][i["name"]]
     audit(p)
     save(p, "Re-marked " + i["name"] + " " + key)
+
+
+def recommend(p, key, why):
+    require(
+        key in p["items"] and why.strip(), "Choose a proof and explain the tradeoff."
+    )
+    row = audit(p)[key]
+    c.ready(p, key, row)
+    require(not row["holds"], "Resolve holds before recommending this proof.")
+    name = p["items"][key]["name"]
+    p.setdefault("recommendations", {})[name] = dict(key=key, reason=why.strip())
+    save(p, "Recommended " + name + " " + key)
 
 
 def approve(p, key, anchor):
@@ -470,7 +489,7 @@ def approve(p, key, anchor):
     row = audit(p)[key]
     if anchor and i.get("review") and i["review"].get("anchor") != key:
         require(
-            i["review"]["anchor"] == live["anchor"],
+            i["review"]["anchor"] == (live["anchor"] or live.get("study_reference")),
             "Recheck the previous anchor first.",
         )
         i = p["items"][key]
@@ -567,7 +586,7 @@ def doctor(p):
         version = p["releases"][-1]
         require(re.fullmatch(r"v[0-9]+", version), "Invalid version")
         rel = root / "releases" / version
-        rec = json.loads((rel / "manifest.json").read_text())
+        rec = json.loads((rel / "manifest.json").read_text(encoding="utf-8"))
         for typ, col in [("Slack", "proof"), ("Originals", "source")]:
             with zipfile.ZipFile(rel / (p["name"] + "-" + typ + ".zip")) as pack:
                 if sorted(pack.namelist()) != sorted(rec) or any(
@@ -576,7 +595,7 @@ def doctor(p):
                     problems.append("Check " + typ + " release archive")
         checksum = rel / "Packages" / "SHA256SUMS.txt"
         if checksum.exists():
-            for line in checksum.read_text().splitlines():
+            for line in checksum.read_text(encoding="utf-8").splitlines():
                 h, fn = line.split(None, 1)
                 verify(checksum.parent / fn, h)
     print(
@@ -661,7 +680,7 @@ def write_release(p, path, dest, pack, masters, manifest, rows):
             )
     (dest / "private-pairs.csv").write_text(closest(pack))
     (dest / "manifest.json").write_text(json.dumps(manifest, indent=2))
-    (dest / "private-audit.csv").write_text(report(p, rows))
+    (dest / "private-audit.csv").write_text(report(p, rows), encoding="utf-8")
     (dest / "private-record.json").write_text(json.dumps(p, indent=2))
 
 
@@ -695,10 +714,15 @@ def serve(open_browser):
                 if route == "/":
                     return self.reply(
                         (ROOT / "index.html")
-                        .read_text()
+                        .read_text(encoding="utf-8")
                         .replace("TOKEN", token)
                         .encode(),
                         "text/html; charset=utf-8",
+                    )
+                if route == "/dashboard.js":
+                    return self.reply(
+                        (ROOT / "engine" / "dashboard.js").read_bytes(),
+                        "text/javascript",
                     )
                 if route == "/ui.js":
                     return self.reply((ROOT / "ui.js").read_bytes(), "text/javascript")
@@ -757,6 +781,12 @@ def serve(open_browser):
                         ).encode(),
                         "text/csv",
                     )
+                if kind == "dashboard":
+                    from engine.dashboard import render
+
+                    return self.reply(
+                        render(p, audit(p), file, live=True), "text/html; charset=utf-8"
+                    )
                 if kind == "report.csv":
                     return self.reply(report(p, audit(p)).encode(), "text/csv")
                 if kind in ["Slack", "Originals"]:
@@ -783,9 +813,9 @@ def serve(open_browser):
             ):
                 return self.reply({}, code=403)
             try:
-                l = int(self.headers["Content-Length"])
-                require(0 < l < 38000000, "Request too large")
-                v = json.loads(self.rfile.read(l))
+                length = int(self.headers["Content-Length"])
+                require(0 < length < 38000000, "Request too large")
+                v = json.loads(self.rfile.read(length))
                 op = v["op"]
                 n = v.get("name")
                 if op == "list":
@@ -805,7 +835,12 @@ def serve(open_browser):
                 def blob(field):
                     return base64.b64decode(v[field].split(",", 1)[1], validate=True)
 
-                if op == "new":
+                if op == "demo":
+                    from engine.demo import load
+
+                    p = load(sys.modules[__name__], n)
+                    key = None
+                elif op == "new":
                     p = create(n, v["roster"], v["brief"], blob("photo"))
                 else:
                     p = read(n)
@@ -905,6 +940,24 @@ if __name__ == "__main__":
     make.add_argument("--reactions", nargs="+", default=next(iter(PRESETS.values())))
     make.add_argument("--brief", default="")
     commands.add_parser("list")
+    demo = commands.add_parser("demo", help="Load Pip in a fresh project")
+    demo.add_argument("name", nargs="?", default="pip-study")
+    dash = commands.add_parser(
+        "dashboard", help="Write a private offline review and ballot"
+    )
+    dash.add_argument("name")
+    dash.add_argument("--out", type=Path, required=True)
+    dash.add_argument(
+        "--sources",
+        action="store_true",
+        help="Also embed original PNGs. Review metadata before sharing.",
+    )
+    suggest = commands.add_parser(
+        "recommend", help="Add a reviewer pick without approving"
+    )
+    suggest.add_argument("name")
+    suggest.add_argument("key")
+    suggest.add_argument("--why", required=True)
     vote = commands.add_parser("ballot")
     vote.add_argument("name")
     vote.add_argument("reaction")
@@ -961,10 +1014,23 @@ if __name__ == "__main__":
                 "approved",
                 p["releases"][-1] if p["releases"] else "",
             )
+    elif v.op == "demo":
+        from engine.demo import load
+
+        load(sys.modules[__name__], v.name)
+        print("Pip study ready. Open", v.name, "in Studio or use dashboard.")
     elif v.op == "new":
         create(v.name, v.reactions, v.brief, v.photo.read_bytes())
     else:
         p = read(v.name)
+        if v.op == "recommend":
+            recommend(p, v.key, v.why)
+        if v.op == "dashboard":
+            from engine.dashboard import render
+
+            page = render(p, audit(p), file, sources=v.sources)
+            with v.out.open("xb") as output:
+                output.write(page)
         if v.op == "ballot":
             from engine.ballot import ballot
 
@@ -990,7 +1056,7 @@ if __name__ == "__main__":
         if v.op == "add":
             print(add(p, v.reaction, v.source.read_bytes(), v.proof.read_bytes()))
         if v.op == "mark":
-            edit(p, v.key, json.loads(v.record.read_text()))
+            edit(p, v.key, json.loads(v.record.read_text(encoding="utf-8")))
         if v.op == "approve":
             approve(p, v.key, v.anchor)
         if v.op == "export":

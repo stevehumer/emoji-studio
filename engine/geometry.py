@@ -242,7 +242,7 @@ def check_arms(row, d):
             )
             row.update({k + field: round(val, 4) for field, val in vals.items()})
             for q in ("bend_expected", "crease", "contour", "depth", "small_read"):
-                if type(m[q]) != bool:
+                if type(m[q]) is not bool:
                     raise ValueError
                 row[k + q] = m[q]
             if m["bend_expected"] and (

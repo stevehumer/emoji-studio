@@ -114,7 +114,7 @@ def binding(p, k):
     spec = plan(p, p["items"][k]["name"])
     return dict(
         proof=k,
-        anchor=p["anchor"] or k,
+        anchor=p["anchor"] or p.get("study_reference") or k,
         secondary=reference_id(p),
         plan=digest(
             json.dumps(

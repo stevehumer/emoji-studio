@@ -107,6 +107,24 @@ function setup(edit) {
   else preset();
   $("create").textContent = edit ? "Save plan" : "Create project";
 }
+$("demo").onclick = guard(async () => {
+  if (!ready()) return;
+  const name = prompt(
+    "Load the 12-reaction Pip study in a new local project. Choose a fresh prefix.",
+    "pip-study",
+  );
+  if (!name) return;
+  $("demo").disabled = true;
+  try {
+    say("Loading Pip’s 24 drawings and checking the proofs…");
+    await api("demo", { name, key: null });
+    await menu();
+    show(p.roster[0], p.study_reference);
+    say("Open Review dashboard to compare the pairs. All votes start open.");
+  } finally {
+    $("demo").disabled = false;
+  }
+});
 $("preset").onchange = preset;
 $("plan").onclick = () => setup(true);
 $("start").onclick = () => setup(false);
@@ -193,6 +211,7 @@ function show(r, id) {
       a.download = p.name + "-" + type + ".zip";
       $("downloads").append(a);
     }
+  $("dashboard").href = path("dashboard");
   $("pairs").href = path("pairs.csv");
   $("pairs").download = p.name + "-pairs.csv";
   $("csv").href = path("report.csv");

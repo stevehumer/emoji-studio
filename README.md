@@ -1,10 +1,19 @@
 # Emoji Studio
 
-Make a personal Slack emoji pack, see how it reads at 16 pixels, and give someone a ZIP they can actually use.
+Make a Slack emoji pack your friends will recognize. Compare drawings at reaction size, vote on favorites and share a ZIP with an offline gallery.
 
-**[Download Quick Pack](https://github.com/stevehumer/emoji-studio/releases/download/v1.0.0/Quick-Pack.zip)** · [Full studio setup](#full-studio) · [Agent guide](AGENTS.md) · [Design playbook](docs/Playbook.md)
+**[Download Quick Pack v1.0](https://github.com/stevehumer/emoji-studio/releases/download/v1.0.0/Quick-Pack.zip)** · [Full studio setup](#full-studio) · [Agent guide](AGENTS.md) · [Design playbook](docs/Playbook.md)
 
-![Quick Pack showing four red panda reactions ready to download](docs/preview.png)
+| What do you have? | Start here |
+| --- | --- |
+| Finished PNGs | [Quick Pack](#quick-pack) runs offline in a browser. |
+| A character you want to develop | [Full Studio](#full-studio) keeps your references, versions and approvals. |
+| No artwork yet | [Try Pip](docs/Pip.md) and compare 12 pairs before starting your own. |
+| A coding agent | [Agent workflow](#working-with-an-agent) and [optional skill](skills/emoji-studio/SKILL.md) |
+
+![Pip comparison showing the audit summary, both backgrounds and the first vote](docs/review.png)
+
+**Try a review.** Select **Try Pip** in Full Studio and open **Review dashboard**. Hide the labels, switch to 16 px and decide whether a paw, a bulb or a coffee cup tells the story. Click any portrait to check the source against the anchor. The dashboard shows both the measurements and the reviewer’s reasoning.
 
 ## Quick Pack
 
@@ -16,6 +25,8 @@ Already have PNGs? This runs offline in your browser. No account, Python, agent 
 4. Download the ZIP. It holds one 128 × 128 PNG per reaction and an offline `Index.html` gallery. Extract the ZIP before opening the gallery. Use the PNGs for custom emoji and the filenames without extensions as their names.
 
 Quick Pack handles up to 100 static images per pack. It fits the art inside a square, preserves transparency, and re-encodes the pixels. Refreshing the tab clears your work. Keep your original artwork separately.
+
+![Quick Pack preview with four red panda reactions](docs/preview.png)
 
 ## Full Studio
 
@@ -45,6 +56,10 @@ py -m venv .venv
 
 The app opens in your browser. Keep the terminal open and stop it with Ctrl+C. Pass `--no-open` to print the local address instead. On a Mac you can use `Start Emoji Studio.command` after setup.
 
+### Rehearse with Pip
+
+Choose **Try Pip** to load 24 drawings into a fresh local project. Follow the [guided review](docs/Pip.md) to compare, vote and learn how to handle hidden features. The CLI equivalent is `python studio.py demo pip-study`. Use the Python executable from the setup step.
+
 ### Make a character
 
 - **Choose a reference.** One clear portrait can get you started. A relaxed face and a grin give you two useful expressions. Name the character with a short prefix.
@@ -57,7 +72,7 @@ Try the [guided example with Pip](docs/Getting-started.md) for a complete single
 
 ### Working with an agent
 
-Open this repository in your coding agent and try this prompt.
+Open this repository in your coding agent and try the prompt below. Agents that support skills can also use the [Emoji Studio skill](skills/emoji-studio/SKILL.md). Copy the `skills/emoji-studio` directory into your agent’s skills folder and open the checkout. The [playbook](docs/Playbook.md) works on its own if you prefer to lead the review yourself.
 
 > Read AGENTS.md. Help me make a work emoji pack for a friend. Start with two different Happy portraits and recommend one. Once I choose, test a calm expression and one tricky prop. Check both at Slack size before we decide on the full list. Keep every approved version until I choose a replacement.
 
@@ -73,4 +88,4 @@ Run `python -m unittest discover -s tests -v` in the virtual environment. The te
 
 The Pip illustrations are AI-generated examples. This project is independent of Slack.
 
-[MIT license](LICENSE)
+[Changelog](CHANGELOG.md) · [MIT license](LICENSE)

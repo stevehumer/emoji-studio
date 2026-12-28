@@ -30,6 +30,7 @@ function validate() {
   $("message").textContent = valid
     ? "128 × 128 transparent PNGs + one offline gallery"
     : "Use distinct names with letters or digits, up to 80 characters including the prefix.";
+  $("try").disabled = busy || items.length > 0;
   $("save").disabled = busy || !items.length || !valid;
 }
 function tile(name, uri, bytes) {
@@ -131,6 +132,22 @@ async function add(files) {
     validate();
   }
 }
+const samples = JSON.parse($("samples").textContent);
+$("try").hidden = !Object.keys(samples).length;
+$("try").onclick = async () => {
+  if (busy || items.length) return;
+  if (!$("prefix").value) $("prefix").value = "pip";
+  await add(
+    Object.entries(samples).map(
+      ([name, payload]) =>
+        new File(
+          [Uint8Array.from(atob(payload), (c) => c.charCodeAt(0))],
+          name + ".png",
+          { type: "image/png" },
+        ),
+    ),
+  );
+};
 $("add").onclick = () => $("files").click();
 $("files").onchange = async (e) => {
   await add([...e.target.files]);

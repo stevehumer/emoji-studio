@@ -17,3 +17,5 @@ __pycache__/
 .DS_Store
 .ruff_cache/
 .pytest_cache/
+!examples/pip/*.png
+!docs/review.png

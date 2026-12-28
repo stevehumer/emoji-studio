@@ -1,0 +1,11 @@
+# Changelog
+
+## 1.1.0 · In review
+
+- Added an interactive Pip study with two candidates for each of 12 replies. The downloadable Quick Pack builder includes a one-click sample set.
+- Added a pack dashboard, proof overlays, closest-pair comparisons, offline ballots, and recommendations separate from approvals.
+- Added a workflow guide for people and an optional agent skill, automated checks on three operating systems and a reproducible fictional release test.
+
+## 1.0.0
+
+- First public release of the offline Quick Pack builder and local Studio with versioned projects, review records, comparisons and recipient archives.

@@ -45,12 +45,12 @@ def build(p, dest, pack, masters, folder):
                 raise ValueError("Check embedded metadata before gifting " + name)
             files[role + "/" + fn] = b
             manifest.append([name, role, im.width, len(b), digest(b)])
-        label = n.replace("-", " ").title().replace("Aws Bill", "AWS Bill")
+        label = n.replace("-", " ").title()
         uri = "data:image/png;base64," + base64.b64encode(lo).decode()
         tiles.append(
             f'<article><figure><img alt="{label}" src="{uri}"></figure><h2>{label}</h2><code>:{name}:</code><div class="tools"><button class="copy" aria-label="Copy {label} shortcode">Copy code</button><a download="{fn}" href="{uri}">Save PNG</a></div></article>'
         )
-    page = Path(__file__).with_name("gallery.html").read_text()
+    page = Path(__file__).with_name("gallery.html").read_text(encoding="utf-8")
     page = (
         page.replace("__TITLE__", html.escape(title))
         .replace("__COUNT__", str(count))

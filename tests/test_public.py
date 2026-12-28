@@ -19,6 +19,12 @@ class PublicExamples(unittest.TestCase):
             with ZipFile(dest) as archive:
                 self.assertEqual(len(archive.namelist()), 9)
                 self.assertNotIn(b"../examples", archive.read("Quick Pack.html"))
+                samples = (
+                    archive.read("Quick Pack.html")
+                    .split(b'id="samples">')[1]
+                    .split(b"</script>")[0]
+                )
+                self.assertEqual(len(json.loads(samples)), 12)
                 self.assertFalse(any("projects" in name for name in archive.namelist()))
 
     def test_walkthrough(self):
