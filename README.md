@@ -2,18 +2,18 @@
 
 Make a Slack emoji pack your friends will recognize. Compare drawings at reaction size, vote on favorites and share a ZIP with an offline gallery.
 
-**[Download Quick Pack v1.1](https://github.com/stevehumer/emoji-studio/releases/download/v1.1.0/Quick-Pack.zip)** · [Full studio setup](#full-studio) · [Agent guide](AGENTS.md) · [Design playbook](docs/Playbook.md)
+**[Download Quick Pack v1.2](https://github.com/stevehumer/emoji-studio/releases/download/v1.2.0/Quick-Pack.zip)** · [Full studio setup](#full-studio) · [Agent guide](AGENTS.md) · [Design playbook](docs/Playbook.md)
 
 | What do you have? | Start here |
 | --- | --- |
 | Finished PNGs | [Quick Pack](#quick-pack) runs offline in a browser. |
 | A character you want to develop | [Full Studio](#full-studio) keeps your references, versions and approvals. |
 | No artwork yet | [Try Pip](docs/Pip.md) and compare 12 pairs before starting your own. |
-| A coding agent | [Agent workflow](#working-with-an-agent) and [optional skill](skills/emoji-studio/SKILL.md) |
+| A coding agent | [Agent workflow](#working-with-an-agent) and [install for Codex or Claude Code](docs/Skill.md) |
 
 ![Pip comparison showing the audit summary, both backgrounds and the first vote](docs/review.png)
 
-**Want just the emoji?** [Get the approved Pip pack](https://github.com/stevehumer/emoji-studio/releases/download/v1.1.0/Pip-12-Share.zip) with 12 Slack PNGs and an offline gallery.
+**Want just the emoji?** [Get the approved Pip pack](https://github.com/stevehumer/emoji-studio/releases/download/v1.2.0/Pip-12-Share.zip) with 12 Slack PNGs and an offline gallery.
 
 **Try a review.** Select **Try Pip** in Full Studio and open **Review dashboard**. Hide the labels, switch to 16 px and decide whether a paw, a bulb or a coffee cup tells the story. Click any portrait to check the source against the anchor. The dashboard shows both the measurements and the reviewer’s reasoning.
 
@@ -64,7 +64,7 @@ Choose **Try Pip** to load 24 drawings into a fresh local project. Follow the [g
 
 ### Make a character
 
-- **Choose a reference.** One clear portrait can get you started. A relaxed face and a grin give you two useful expressions. Name the character with a short prefix.
+- **Choose a reference.** One clear portrait can get you started. A relaxed face and a grin give you two useful expressions. Name the character with a short prefix. [Tag views and record identity notes](docs/Identity.md) to keep likeness consistent across poses.
 - **Start with one reaction.** Save a reaction plan with its meaning, visual cue and level of exaggeration. Import a transparent square PNG. Choose the first portrait carefully. It will be your anchor.
 - **Review the result.** Mark visible features and check the main cue on both backgrounds. Save the review, then select **Set anchor**. Keep a second expression reference if your character changes too much when the smile disappears.
 - **Add or refine.** Import alternatives under the same reaction. Compare them alongside the selected version. Only approve a replacement once you like it. Editing an approved review reopens it. Changing the primary anchor reopens the set.
@@ -74,7 +74,7 @@ Try the [guided example with Pip](docs/Getting-started.md) for a complete single
 
 ### Working with an agent
 
-Open this repository in your coding agent and try the prompt below. Agents that support skills can also use the [Emoji Studio skill](skills/emoji-studio/SKILL.md). Copy the `skills/emoji-studio` directory into your agent’s skills folder and open the checkout. The [playbook](docs/Playbook.md) works on its own if you prefer to lead the review yourself.
+[Download the skill ZIP](https://github.com/stevehumer/emoji-studio/releases/download/v1.2.0/Emoji-Studio-Skill.zip) for Codex and Claude Code. It includes the app and Pip examples. [Follow the install guide](docs/Skill.md) or open this checkout directly in your coding agent. Try the prompt below. The [playbook](docs/Playbook.md) works on its own if you prefer to lead the review yourself.
 
 > Read AGENTS.md. Help me make a work emoji pack for a friend. Start with two different Happy portraits and recommend one. Once I choose, test a calm expression and one tricky prop. Check both at Slack size before we decide on the full list. Keep every approved version until I choose a replacement.
 
@@ -86,7 +86,7 @@ Your local projects and handoffs can contain portraits, paths and personal notes
 
 ## Development
 
-Run `python -m unittest discover -s tests -v` in the virtual environment. The tests use the included fictional examples and temporary projects. See [CONTRIBUTING.md](CONTRIBUTING.md) for the browser test checklist.
+Run `python -m unittest discover -s tests -v` in the virtual environment. The tests use the included fictional examples and temporary projects. Run the [nine agent review cases](evals/README.md) separately to test judgment. See [CONTRIBUTING.md](CONTRIBUTING.md) for the browser test checklist.
 
 The Pip illustrations are AI-generated examples. This project is independent of Slack.
 

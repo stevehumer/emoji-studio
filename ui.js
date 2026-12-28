@@ -283,17 +283,92 @@ function setArt() {
   art.onload = draw;
 }
 $("high").onchange = setArt;
+const angles = {
+  unknown: "Unspecified", front: "Front", "turn-left": "Turn left",
+  "turn-right": "Turn right", "profile-left": "Left profile",
+  "profile-right": "Right profile", up: "Up", down: "Down", multiple: "Several views",
+};
+const kinds = {photo: "Photo", illustration: "Illustration", sheet: "Sheet", render: "Render"};
+function choices(input, labels, selected) {
+  input.replaceChildren();
+  for (const [id, label] of Object.entries(labels)) option(input, label, id);
+  input.value = selected;
+  return input;
+}
+choices($("kind"), kinds, "photo");
+choices($("angle"), angles, "unknown");
+choices($("target"), angles, "unknown");
+$("target").remove($("target").options.length - 1);
+function views() {
+  return [{role: "Primary", file: p.photo, ...p.primary_view}, ...(p.photos || [])]
+    .map((x, i) => ({angle: "unknown", kind: "photo", ...x, index: i}));
+}
+function matching() {
+  const target = $("target").value;
+  return views().filter(x => target !== "unknown" && x.angle === target);
+}
+function describeView() {
+  const target = $("target").value;
+  if (target === "unknown") return "";
+  const hits = matching();
+  return angles[target] + " · " + (!hits.length
+    ? "No exact view. Check sheets manually and keep hidden features uncertain."
+    : hits.map(x => "View " + x.index + " (" + kinds[x.kind] + ")").join(", ") +
+      (hits.some(x => x.kind === "photo") ? "" : " · Check likeness against the primary reference."));
+}
+function identityControls() {
+  $("traits").replaceChildren();
+  for (const [name, t] of Object.entries(p.traits || {})) {
+    const b = el("button", t.status.toUpperCase() + " · " + name + " · " + t.detail);
+    b.onclick = () => {
+      $("trait").value = name;
+      $("confidence").value = t.status;
+      $("detail").value = t.detail;
+    };
+    $("traits").append(b);
+  }
+  $("trait").value = $("detail").value = "";
+  $("confidence").value = "uncertain";
+  $("photos").replaceChildren();
+  for (const x of views()) {
+    const f = el("figure", "");
+    const kind = choices(el("select", ""), kinds, x.kind);
+    const angle = choices(el("select", ""), angles, x.angle);
+    kind.setAttribute("aria-label", "Source for view " + x.index);
+    angle.setAttribute("aria-label", "Direction for view " + x.index);
+    const save = el("button", "Update view");
+    save.onclick = guard(async () => {
+      clean();
+      await api("view", {index: x.index, angle: angle.value, kind: kind.value});
+      show(n, key);
+      say("View updated.");
+    });
+    f.append(image(path(x.index ? "photo/" + (x.index - 1) : "reference")),
+      el("figcaption", "View " + x.index + " · " + x.role), kind, angle, save);
+    $("photos").append(f);
+  }
+}
+$("saveTrait").onclick = guard(async () => {
+  clean();
+  await api("trait", {trait: $("trait").value, status: $("confidence").value, detail: $("detail").value});
+  show(n, key);
+  say("Identity note saved.");
+});
+$("target").onchange = () => {
+  $("viewMatch").textContent = describeView();
+  if (key) refs();
+};
 function refs() {
   $("references").replaceChildren();
   $("aligned").replaceChildren();
   for (let [title, k] of [
-    ["Photo", null],
+    ["Primary", null],
     ["Anchor", p.anchor],
     ["Peer", $("peer").value],
   ]) {
     const f = el("figure", "");
     const im =
-      title === "Photo"
+      title === "Primary"
         ? image(path("reference"))
         : k
           ? image(path("proof/" + k))
@@ -308,6 +383,12 @@ function refs() {
       image(path("alternate")),
       el("figcaption", p.secondary_reference.label),
     );
+    $("references").append(f);
+  }
+  for (const x of matching().filter(x => x.index)) {
+    const f = el("figure", "");
+    f.append(image(path("photo/" + (x.index - 1))),
+      el("figcaption", kinds[x.kind] + " · " + x.role));
     $("references").append(f);
   }
   if ($("aligned").hidden) return;
@@ -510,7 +591,11 @@ $("prompt").onclick = () => {
           ? "frames/" + p.anchor + ".png"
           : "art/" + p.anchor + "-source.png")
       : "") +
-    (p.photos || []).map((x) => "\n" + x.file + " · " + x.role).join("") +
+    "\n" + describeView() +
+    views().map(x => "\nView " + x.index + " · " + x.kind + " · " + angles[x.angle] + " · " + x.file + " · " + x.role).join("") +
+    Object.entries(p.traits || {}).map(([name, t]) =>
+      "\n" + t.status.toUpperCase() + " · " + name + " · " + t.detail).join("") +
+    "\nPreserve confirmed traits. Verify guesses and leave open questions unresolved until checked." +
     ($("notes").value && key ? "\nRevision target: " + $("notes").value : "");
   text.select();
 };
@@ -622,6 +707,7 @@ function spec() {
     meaning: $("meaning").value.trim(),
     level: +$("level").value,
     peer: $("posePeer").value,
+    angle: $("target").value,
   };
 }
 function refreshPlan() {
@@ -632,6 +718,8 @@ function refreshPlan() {
     if (r !== n) option($("posePeer"), r, r);
   for (let a of ["meaning", "cue", "level"]) $(a).value = v[a];
   $("posePeer").value = v.peer;
+  $("target").value = v.angle || "unknown";
+  $("viewMatch").textContent = describeView();
   $("planCard").open = !v.meaning;
   $("briefLine").textContent = v.meaning
     ? v.meaning + " · " + v.cue + " · level " + v.level
@@ -641,19 +729,15 @@ function refreshPlan() {
   $("coverage").textContent =
     1 +
     (p.photos || []).length +
-    " photo(s) · " +
+    " views · " +
+    Object.values(p.traits || {}).filter(t => ["ask", "uncertain"].includes(t.status)).length +
+    " open questions · " +
     (p.secondary_reference?.label || "No alternate expression") +
     " · " +
     (p.releases.at(-1) || "No release");
-  $("photos").replaceChildren();
-  for (let [i, x] of [{ role: "Primary" }, ...(p.photos || [])].entries()) {
-    let f = el("figure", "");
-    f.append(
-      image(path(i ? "photo/" + (i - 1) : "reference")),
-      el("figcaption", x.role),
-    );
-    $("photos").append(f);
-  }
+  identityControls();
+  $("kind").value = "photo";
+  $("angle").value = "unknown";
   $("extraPhoto").value = "";
   $("role").value = "";
 }
@@ -699,7 +783,7 @@ $("drop").onclick = () => {
   draw();
 };
 $("axis").onchange = refs;
-for (let a of ["meaning", "cue", "level", "posePeer"])
+for (let a of ["meaning", "cue", "level", "posePeer", "target"])
   $(a).oninput = () => (planDirty = true);
 for (let a of ["fit", "readout", "verdict", "exception"])
   $(a).oninput = () => (dirty = true);
@@ -741,6 +825,8 @@ $("attach").onclick = guard(async () => {
   clean();
   await api("photo", {
     role: $("role").value,
+    kind: $("kind").value,
+    angle: $("angle").value,
     photo: await data($("extraPhoto").files[0]),
   });
   show(n, key);

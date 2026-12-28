@@ -22,7 +22,7 @@ from urllib.parse import urlparse
 from PIL import Image
 
 from engine import continuity as c
-from engine import gift
+from engine import gift, identity
 from engine.pairs import closest
 from engine.review import LABELS, LIMITS, check, digest, measure
 
@@ -188,16 +188,29 @@ def set_plan(p, n, plan, persist=True):
         not plan["peer"] or plan["peer"] in p["selections"] and plan["peer"] != n,
         "Use another approved reaction as a peer.",
     )
+    angle = plan.get("angle", c.plan(p, n).get("angle", "unknown"))
+    require(angle in identity.ANGLES[:-1], "Choose one target view.")
     if n not in p["roster"]:
         p["roster"] = roster(p["roster"] + [n])
     p.setdefault("plans", {})[n] = {
         a: plan[a] for a in ("meaning", "cue", "level", "peer")
     }
+    if angle != "unknown":
+        p["plans"][n]["angle"] = angle
     if persist:
         save(p, "Planned " + n + " · " + plan["meaning"] + " · " + plan["cue"])
 
 
-def add_photo(p, b, role):
+def set_view(p, index, angle, kind):
+    identity.validate(angle, kind)
+    require(type(index) is int and 0 <= index < len(identity.views(p)), "Unknown view.")
+    view = p["photos"][index - 1] if index else p.setdefault("primary_view", {})
+    view.update(angle=angle, kind=kind)
+    save(p, f"Tagged reference {index} · {kind} · {angle}")
+
+
+def add_photo(p, b, role, angle="unknown", kind="photo"):
+    identity.validate(angle, kind)
     _, fmt = inspect_image(b, True)
     require(role.strip(), "Describe the view and which person to use.")
     root = folder(p["name"])
@@ -210,7 +223,9 @@ def add_photo(p, b, role):
     )
     name = "view-" + digest(b) + "." + fmt
     (root / name).write_bytes(b)
-    p.setdefault("photos", []).append({"file": name, "role": role, "sha": digest(b)})
+    p.setdefault("photos", []).append(
+        {"file": name, "role": role, "sha": digest(b), "angle": angle, "kind": kind}
+    )
     save(p, "Additional reference · " + role)
 
 
@@ -492,8 +507,10 @@ def approve(p, key, anchor):
             i["review"]["anchor"] == (live["anchor"] or live.get("study_reference")),
             "Recheck the previous anchor first.",
         )
+        # Replacing the anchor only renews the anchor part of the review.
+        # A changed plan or new evidence still needs a fresh decision.
         i = p["items"][key]
-        i["review"].update(c.binding(p, key))
+        i["review"]["anchor"] = key
         row = audit(p)[key]
     c.ready(p, key, row)
     require(not row["holds"], "Resolve the holds first.")
@@ -850,7 +867,17 @@ def serve(open_browser):
                             "Project changed. Reload before saving.",
                         )
                     if op == "photo":
-                        add_photo(p, blob("photo"), v["role"])
+                        add_photo(
+                            p,
+                            blob("photo"),
+                            v["role"],
+                            v.get("angle", "unknown"),
+                            v.get("kind", "photo"),
+                        )
+                    if op == "view":
+                        set_view(p, v["index"], v["angle"], v["kind"])
+                    if op == "trait":
+                        save(p, identity.note(p, v["trait"], v["status"], v["detail"]))
                     if op == "alternate":
                         set_alternate(p, key, v["label"])
                     if op == "intent":
@@ -972,7 +999,7 @@ if __name__ == "__main__":
     vote.add_argument("--pick", type=int, required=True)
     vote.add_argument("--why", required=True)
     vote.add_argument("--out", type=Path, required=True)
-    for op in ["resume", "plan", "photo", "alternate", "frame"]:
+    for op in ["resume", "plan", "photo", "alternate", "frame", "trait", "view"]:
         a = commands.add_parser(op)
         a.add_argument("name")
         if op == "resume":
@@ -983,6 +1010,27 @@ if __name__ == "__main__":
             a.add_argument("--cue", required=True)
             a.add_argument("--level", type=int, default=0)
             a.add_argument("--peer", default="")
+            a.add_argument(
+                "--angle", choices=identity.ANGLES[:-1], default=argparse.SUPPRESS
+            )
+        if op == "trait":
+            a.add_argument("feature")
+            a.add_argument("status", choices=identity.STATES)
+            a.add_argument("detail")
+        if op == "view":
+            a.add_argument(
+                "index", type=int, help="0 for primary, 1 for first additional view"
+            )
+        if op in ("view", "photo"):
+            a.add_argument(
+                "--angle",
+                choices=identity.ANGLES,
+                required=op == "view",
+                default="unknown",
+            )
+            a.add_argument(
+                "--kind", choices=identity.KINDS, required=op == "view", default="photo"
+            )
         if op == "photo":
             a.add_argument("image", type=Path)
             a.add_argument("role")
@@ -1049,7 +1097,11 @@ if __name__ == "__main__":
         if v.op == "plan":
             set_plan(p, v.reaction, vars(v))
         if v.op == "photo":
-            add_photo(p, v.image.read_bytes(), v.role)
+            add_photo(p, v.image.read_bytes(), v.role, v.angle, v.kind)
+        if v.op == "view":
+            set_view(p, v.index, v.angle, v.kind)
+        if v.op == "trait":
+            save(p, identity.note(p, v.feature, v.status, v.detail))
         if v.op == "frame":
             add_frame(p, v.key, v.image.read_bytes())
         if v.op == "alternate":

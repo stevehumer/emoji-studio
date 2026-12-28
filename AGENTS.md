@@ -11,3 +11,5 @@ Read README.md, docs/Getting-started.md and docs/Playbook.md. Use docs/Review.md
 - During development run `python -m unittest discover -s tests -v` with temporary projects and the supplied synthetic examples. Never use real user projects for tests.
 
 For a multi-reaction review use `recommend PREFIX PROOF_ID --why "Reason"` after each Keep review, then `dashboard PREFIX --out PRIVATE_PATH.html`. Keep reports private. The fictional Pip project can be rehearsed with `demo FRESH_PREFIX`. See docs/Pip.md for sample decisions and limitations. Its Happy A study reference is provisional. Votes do not change the project.
+
+Use docs/Identity.md for identity notes and angle tags. Distinguish verified traits from working guesses. Check the target direction on screen. Keep rendered references secondary to the approved art. For skill behavior tests, run the blind cases described in evals/README.md separately from CI.

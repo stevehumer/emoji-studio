@@ -4,6 +4,7 @@ import json
 import math
 
 from .review import digest
+from . import identity
 
 LEVELS = [
     "Natural · use expression and posture",
@@ -96,6 +97,7 @@ def validate_review(d):
             "anchor",
             "plan",
             "secondary",
+            "evidence",
             "proof",
         },
         "Unknown review key.",
@@ -116,6 +118,7 @@ def binding(p, k):
         "proof": k,
         "anchor": p["anchor"] or p.get("study_reference") or k,
         "secondary": reference_id(p),
+        "evidence": identity.context(p),
         "plan": digest(
             json.dumps(
                 [spec, p["selections"].get(spec.get("peer"))], sort_keys=True
@@ -128,6 +131,11 @@ def review(p, k, row):
     ip = p["items"][k]
     spec = plan(p, ip["name"])
     d = ip.get("review", {})
+    angle = spec.get("angle", "unknown")
+    if angle != "unknown" and not identity.match(p, angle):
+        row["flags"].append("No exact view for " + angle + ". Check the pose manually")
+    if any(t["status"] in ("uncertain", "ask") for t in p.get("traits", {}).values()):
+        row["flags"].append("Open identity questions. Check relevance to this pose")
     row["intent"] = spec["meaning"]
     row["cue"] = spec["cue"]
     row["level"] = spec["level"]
@@ -144,6 +152,8 @@ def review(p, k, row):
     row["review_status"] = (
         "prior approval" if k in p.get("prior_winners", []) else "unreviewed"
     )
+    if not d and row["review_status"] == "prior approval" and identity.context(p):
+        row["flags"].append("Compare legacy approval with current identity notes")
     if d:
         row["review_status"] = d.get("decision") or "unreviewed"
         row["observed"] = d.get("read", "")
@@ -151,6 +161,9 @@ def review(p, k, row):
         current = binding(p, k)
         winner = p["selections"].get(ip["name"]) == k
         # Adding a supplemental reference never undoes an existing approval.
+        if winner and current["evidence"] != d.get("evidence"):
+            row["flags"].append("Identity evidence changed after approval")
+            current.pop("evidence")
         if winner and current["secondary"] != d.get("secondary"):
             row["flags"].append("Alternate added after approval")
             current.pop("secondary")
@@ -205,13 +218,17 @@ def handoff(p, folder, n=None):
         "Latest local release  " + (p["releases"][-1] if p["releases"] else "None"),
         "",
         "Private project folder  " + str(folder),
-        "Photo  " + p["photo"],
     ]
-    for r in p.get("photos", []):
-        lines.append("Additional photo  " + r["file"] + " · " + r["role"])
+    for i, r in enumerate(identity.views(p)):
+        lines.append(
+            f'View {i} · {r["kind"]} · {r["angle"]} · {r["file"]} · {r["role"]}'
+        )
+    lines.extend(
+        identity.describe(p, plan(p, n).get("angle", "unknown") if n else "unknown")
+    )
     if not p.get("photos"):
         lines.append(
-            "One photo registered. Check a different expression or angle if available."
+            "One reference registered. Check a different expression or angle if available."
         )
     if p["anchor"]:
         lines.append(

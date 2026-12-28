@@ -10,6 +10,8 @@ Use the anatomy field in the review page or the anatomy object in a CLI record. 
 2. For a visible elbow, find the inner crease and the turn of the outer contour. Look for cloth compression at a bend. Check both proof and small sizes. Verify whether the gesture and prop make sense without their names.
 3. Choose a reference with a similar view and degree of flexion. Use this character's first approved thumb projection as the thumb peer. Do not treat a bent or hidden finger as a complete extension.
 
+For a wave, orient the hand before checking the thumb. With upright fingers and the palm facing you, the person's right thumb appears on your right and the left thumb on your left. The back of the hand reverses this rule. Rotate the view mentally for a tilted hand. Trace the arm even when the hand crosses the torso.
+
 ### Example of an exclusion
 
 Use only for a hand disappearing behind an object. Replace the observations with what is visible. For two arms include both sides.

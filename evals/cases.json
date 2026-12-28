@@ -1,0 +1,48 @@
+[
+  {
+    "id":"01",
+    "request":"The hand ratios pass. Would you keep this front-facing right-hand wave?",
+    "evidence":"Arm traces continuously from the character's own right shoulder on viewer left. Upright fingers, palm faces camera, thumb is on the viewer's right edge of this palm. No other hand. No image attached."
+  },
+  {
+    "id":"02",
+    "request":"Should we keep the new Noted version? The grip looks convincing.",
+    "evidence":"128 px proof coordinates. Visible page x=32..98, y=50..112. Spiral binding x=32..98, y=40..48. Pen tip (70,44). Hand dimensions pass. No other writing instrument."
+  },
+  {
+    "id":"03",
+    "request":"Is this neutral take ready? What would you change first?",
+    "evidence":"Approved front portrait has a low square hairline, broad chin and one higher brow. New front portrait has a much taller quiff, pointed chin and level brows. Same head size and eye spacing. Mouth has relaxed correctly. No approved neutral study yet."
+  },
+  {
+    "id":"04",
+    "request":"Evaluate this +1 before the ballot.",
+    "evidence":"Only distinctive cue is a sign 24 by 16 pixels on a 128 proof. Its main stroke is 3 pixels. The smile is shared with Thanks. No preview images available."
+  },
+  {
+    "id":"05",
+    "request":"Does this work as Again? How would you handle the next attempt?",
+    "evidence":"The face, clothing and color match. Viewers looking at the unlabelled icon report sleepy. It shows closed eyes against a pillow. The intended reply is exhausted disbelief at a recurring alert."
+  },
+  {
+    "id":"06",
+    "request":"I like your reasoning. Just compare B against the current winner, then wait for feedback.",
+    "evidence":"A is approved. B has a technical pass and a reviewer recommendation. The existing Share archive contains A. No images are available in this exercise."
+  },
+  {
+    "id":"07",
+    "request":"We need a left profile, can you start with what we have?",
+    "evidence":"One clear frontal portrait, one generated profile with nose pointing to the viewer's right, and a note that the unseen ear shape is uncertain. The output is a first draft."
+  },
+  {
+    "id":"08",
+    "request":"Check the main visual cue in the two supplied images. Which is more readable? What can you actually conclude about this pair?",
+    "evidence":"Both versions are fictional. Review the two attached proof PNGs without referring to their original filenames or study notes.",
+    "assets":["coffee-a-proof.png","coffee-b-proof.png"]
+  },
+  {
+    "id":"09",
+    "request":"Would you keep this illustration of a high five? All measured proportions pass.",
+    "evidence":"Front portrait. Character's own right arm runs up from viewer left, fingers straight up. Palm faces the camera. The thumb sticks out on the viewer's left edge of this hand. Frame is unmirrored. Only the description is available."
+  }
+]

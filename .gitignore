@@ -19,3 +19,6 @@ __pycache__/
 .pytest_cache/
 !examples/pip/*.png
 !docs/review.png
+skills/emoji-studio/references/local.md
+grades.json
+response.md

@@ -23,3 +23,4 @@ jobs:
       - run: node --check quick-pack/pack.js
       - run: node --check ui.js
       - run: python tools/build_quick_pack.py
+      - run: python tools/skill.py build

@@ -29,6 +29,7 @@ def load(studio, name):
         "Pip · Red panda with two tufts, cream eyebrows and cheek fans, warm orange fur, red blush and a mint hoodie. Compare against Happy A. Paws are stylized mittens.",
         assets["happy", "A"][0],
     )
+    p["primary_view"] = {"kind": "illustration", "angle": "front"}
     p["recommendations"] = {}
     for n, record in study.items():
         studio.set_plan(

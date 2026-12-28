@@ -167,6 +167,19 @@
       gap: 8px;
       margin: 10px 0;
     }
+    #traits button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin-bottom: 5px;
+    }
+    #photos {
+      grid-template-columns: repeat(auto-fit, minmax(min(195px, 100%), 1fr));
+    }
+    #photos figure { background: #fff; }
+    #photos img { max-width: 310px; }
+    #photos select, #photos button { font-size: 13px; margin: 4px; }
+    #viewMatch { color: #145c52; font-size: 14px; }
     .refs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -369,10 +382,29 @@
           aria-label="Copy project handoff"
         ></textarea>
         <details>
-          <summary>Reference photos and identity</summary>
+          <summary>Identity notes and reference views</summary>
           <p id="bio"></p>
+          <h3>Identity notes</h3>
+          <p>Keep one note per feature. Select an existing note to update it when you have better evidence.</p>
+          <div id="traits"></div>
+          <aside>
+            <label>Feature <input id="trait" maxlength="60" placeholder="Hairline" /></label>
+            <label>Evidence
+              <select id="confidence">
+                <option value="uncertain">Uncertain</option>
+                <option value="inferred">Inferred</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="ask">Ask the owner</option>
+              </select>
+            </label>
+          </aside>
+          <label for="detail">Observation, source or question</label>
+          <textarea rows="2" id="detail" maxlength="600" placeholder="Visible in both portraits. Keep the loose curl on the left."></textarea>
+          <aside><button id="saveTrait">Save note</button><small>Changes flag approved art and reopen draft reviews.</small></aside>
+          <h3>Private references</h3>
+          <p>Choose the direction the nose points on screen. A sheet can show several views. Use renders for pose guidance.</p>
           <div id="photos" class="refs"></div>
-          <label for="extraPhoto">Add another private photo</label
+          <label for="extraPhoto">Add an image</label
           ><input
             type="file"
             id="extraPhoto"
@@ -383,7 +415,10 @@
             id="role"
             placeholder="Neutral expression, person on the left"
           />
-          <aside><button id="attach">Save reference</button></aside>
+          <aside>
+            <label>Source <select id="kind"></select></label>
+            <label>View <select id="angle"></select></label>
+            <button id="attach">Save reference</button></aside>
         </details>
       </div>
       <section>
@@ -430,9 +465,12 @@
             <label
               >Pose reference
               <select id="posePeer"></select></label
-            ><button id="intent">Save plan</button>
+            >
+            <label>Target view <select id="target"></select></label>
+            <button id="intent">Save plan</button>
           </aside>
         </details>
+        <p id="viewMatch"></p>
         <textarea id="text" rows="7" hidden readonly></textarea>
         <aside id="versions"></aside>
         <details id="import">
