@@ -1,0 +1,62 @@
+{
+  "happy": {
+    "version": "A",
+    "proof": "7379112c3e62291d0c5d6935572a5482c9f0fad64a4fc25e06b01f3d75f83a54",
+    "source": "bc9f3230df1bb919d4c21819db0300c7afd567eb618ef849b5383fa6dd0a012e"
+  },
+  "thanks": {
+    "version": "A",
+    "proof": "c89436af2a06b018798baac0c2b121b6c9f4be000cf340b7e444f5a023f14cd4",
+    "source": "bdad45a88b4ed43718b25ec8ba992d643cc9678f44c42a84973b0748729ac54c"
+  },
+  "coffee": {
+    "version": "B",
+    "proof": "c300d525a90f0c104995d0852b040860f242ebaab9ac91af72d3fe2dbdbf15ec",
+    "source": "e1594b43843dfdcc71f21d4fa707f75a7c74be9e8e494f000f5a6b9c875dc614"
+  },
+  "laugh": {
+    "version": "B",
+    "proof": "91b0cc2ba201c753aa6dad8c6a8990ab6623cb1031b9d19a7ed9eb4935971411",
+    "source": "c7c9601ebd8bbc9c610976755d525cfdd21a58e5e9e5a6f4ec4a0aeadd8b7f71"
+  },
+  "wave": {
+    "version": "A",
+    "proof": "e3cfa87631bb2922871e875f0810e7cc31e3f4081c11e05f52c30486d9041bbf",
+    "source": "d83e9a4bdcb219913d601677590fcfd01d71fd1270e68cd564043a07277de7b2"
+  },
+  "yes": {
+    "version": "A",
+    "proof": "2a9dcbdb1c0cf0862ea1ee9931046eed451cdfb3bdb3e069e1cd5226247d8113",
+    "source": "834a93b3e153939dbf20ca0a01258c8b1d29da4e301f32817fe4c9f5577d0b60"
+  },
+  "thinking": {
+    "version": "B",
+    "proof": "33a05215c8be8a9abfcc1b4ef42962d0d87572cc949f08fd1744e2a1a0cc4482",
+    "source": "91ffd3f9b416988aa7a51aa8cd3c9a7560d5e827b52a3afffe1ef9ef97acc5bb"
+  },
+  "idea": {
+    "version": "A",
+    "proof": "212d042500e23d4a67e6bfbb9b75ee021c4543b9a13b43bb2792155a08e0afe1",
+    "source": "4082fb69621977d01f24291c911dea1071c731250d63037a831c553c2e3f747d"
+  },
+  "oops": {
+    "version": "B",
+    "proof": "335456e32b2d511380fa524ad206b47d61cf24e32da2aa62e1605970111aa3ee",
+    "source": "012c4631a6de9c8fceade0d1818556ce54e3da92358e2e7cef9089103cdf8d89"
+  },
+  "popcorn": {
+    "version": "B",
+    "proof": "368bb56d299ff03232b559e541312eb4d627f35802c8adcb20ac978e00a5724b",
+    "source": "d1fd29d25b7d3441ffebf35663ca72760fe84db0e6c1bdb4bcb306cb17e7fe18"
+  },
+  "this-is-fine": {
+    "version": "A",
+    "proof": "037a9d0e85a4d4347b9cc6d6074ae6a92a58eef5fda77fa35c7990f0fe28248e",
+    "source": "ff55146598675c8aea96af96c6321e1c20944bd9e2504feb7abaa7bccbb7d325"
+  },
+  "snooze": {
+    "version": "A",
+    "proof": "5ea20957f839f9946a62b3a9df0076e7b6eddb653e2336630ef1de8ae6fe5c63",
+    "source": "debba8d8f53326146d8c8d333c44a802fd842c8f1a712808f3783d8be426ad64"
+  }
+}

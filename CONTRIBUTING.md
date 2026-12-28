@@ -10,4 +10,4 @@ To build the standalone download, run `python tools/build_quick_pack.py` in a di
 
 For the dashboard, use [the fictional pack](docs/Pip.md) in a fresh temporary home. Check names hidden at 16 px, light and dark backgrounds, click-through to source and proof overlays, filter counts, vote replacement, notes after reload, clipboard fallback and a narrow mobile viewport. Run the same checks on the CLI snapshot with the server stopped. Verify that a new project starts with zero approvals.
 
-The Quick Pack builder embeds the 12 recommended Pip proofs in the HTML. Extract the ZIP and try the sample button while offline. Confirm that it cannot merge a demo into an existing pack. Check the extracted gallery before distributing a new release.
+The Quick Pack builder embeds the 12 approved Pip proofs in the HTML. Extract the ZIP and try the sample button while offline. Confirm that it cannot merge a demo into an existing pack. Check the extracted gallery before distributing a new release.

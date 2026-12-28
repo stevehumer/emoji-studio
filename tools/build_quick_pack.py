@@ -17,13 +17,13 @@ def build(output):
     root = ROOT / "examples" / "pip"
     art = {}
     for name, record in json.loads(
-        (root / "study.json").read_text(encoding="utf-8")
+        (root / "approved.json").read_text(encoding="utf-8")
     ).items():
-        letter = record["pick"]
+        letter = record["version"]
         if not re.fullmatch("[a-z0-9-]+", name) or letter not in ("A", "B"):
             raise ValueError("Unexpected demo filename")
         data = (root / f"{name}-{letter.lower()}-proof.png").read_bytes()
-        if hashlib.sha256(data).hexdigest() != record["versions"][letter]["proof"]:
+        if hashlib.sha256(data).hexdigest() != record["proof"]:
             raise ValueError("Check the paired proof for " + name)
         art[name] = base64.b64encode(data).decode("ascii")
     page, count = re.subn(

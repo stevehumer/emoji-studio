@@ -12,6 +12,14 @@ Start [Full Studio](../README.md#start-the-app), click **Try Pip**, and use a fr
 4. Vote for a version or click your vote again to leave it open. Use **Copy votes** to take the text to a collaborator. If clipboard access is blocked, use **Show results** and copy manually. This page is a snapshot. Reopen it after changing the project. Votes and comments can persist in the current browser. Clear the ballot on a shared device.
 5. Back in Studio, choose the Happy version you want. For an alternative, review it and save a Keep decision first. Use **Set anchor**. Then check and approve each choice individually. If you change the anchor, review the other choices against it again. A ballot, a recommendation, and an approval are three different records. Only approved artwork can go into a Full Studio export.
 
+## Compare with the published set
+
+The practice project starts with open choices so you can run your own review. The [published pack](https://github.com/stevehumer/emoji-studio/releases/download/v1.1.0/Pip-12-Share.zip) uses Happy A as its anchor. The [approved versions](../examples/pip/approved.json) pin each source and Slack proof separately from the reviewer recommendations.
+
+| A | B |
+| --- | --- |
+| Happy, Thanks, Wave, Yes, Idea, This Is Fine, Snooze | Coffee, Laugh, Thinking, Oops, Popcorn |
+
 ## How the study was marked
 
 Use [Happy A](../examples/pip/happy-a.png) for the initial comparison. The original four designs from the Quick Pack examples are reframed as A in the first four pairs. Their new proof coordinates differ from the single-reaction tutorial. All remaining drawings were made from the same character reference. These comparisons are design alternatives, not controlled experiments.
@@ -51,7 +59,7 @@ The offline dashboard contains proofs and review notes. Use `--sources` only whe
 
 ## Troubleshooting
 
-- **No demo button in Quick Pack** — The four original PNGs work in the raw checkout and the v1.0 release. Build the newer offline download with `python tools/build_quick_pack.py` and unzip it to try all twelve recommendations in one click.
+- **No demo button in Quick Pack** — The four original PNGs work in the raw checkout and the v1.0 release. Use the [v1.1 download](https://github.com/stevehumer/emoji-studio/releases/download/v1.1.0/Quick-Pack.zip) or build it with `python tools/build_quick_pack.py`. Unzip it to try the approved set in one click.
 - **Empty or stale ballot** — Save changes in Studio first. Regenerate the file at a new path or reopen the live dashboard. Local browser storage varies with the browser, file location and server port.
 - **An image is missing** — Re-extract the whole download. In Full Studio, work from the source checkout with the examples folder intact. Never substitute a different PNG for a proof with saved coordinates.
 - **A version can’t be approved** — Check the reaction plan, identity and small read, cue box or exception, arm declarations and any holds. A study reference can guide checks while an actual anchor is still pending.

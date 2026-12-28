@@ -76,6 +76,35 @@ class Study(unittest.TestCase):
             )
             self.assertEqual(len(p["selections"]), 1)
 
+    def test_published_set(self):
+        from base64 import b64decode
+
+        from tools.build_quick_pack import build
+
+        p = studio.read("sample")
+        approved = json.loads((demo.ROOT / "approved.json").read_text(encoding="utf-8"))
+        self.assertEqual(list(approved), p["roster"])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "quick.zip"
+            build(path)
+            with ZipFile(path) as z:
+                samples = json.loads(
+                    z.read("Quick Pack.html")
+                    .split(b'id="samples">')[1]
+                    .split(b"</script>")[0]
+                )
+        self.assertEqual(list(samples), p["roster"])
+        for name, item in approved.items():
+            k = item["proof"]
+            self.assertEqual(p["items"][k]["name"], name)
+            self.assertEqual(p["items"][k]["version"], "AB".index(item["version"]) + 1)
+            self.assertEqual(p["items"][k]["source_sha"], item["source"])
+            self.assertEqual(
+                studio.file(p, k, "proof").read_bytes(),
+                b64decode(samples[name], validate=True),
+            )
+        self.assertEqual(approved["happy"]["proof"], p["study_reference"])
+
     def test_training_release_isolated(self):
         with (
             tempfile.TemporaryDirectory() as tmp,

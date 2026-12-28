@@ -2,7 +2,7 @@
 
 Make a Slack emoji pack your friends will recognize. Compare drawings at reaction size, vote on favorites and share a ZIP with an offline gallery.
 
-**[Download Quick Pack v1.0](https://github.com/stevehumer/emoji-studio/releases/download/v1.0.0/Quick-Pack.zip)** · [Full studio setup](#full-studio) · [Agent guide](AGENTS.md) · [Design playbook](docs/Playbook.md)
+**[Download Quick Pack v1.1](https://github.com/stevehumer/emoji-studio/releases/download/v1.1.0/Quick-Pack.zip)** · [Full studio setup](#full-studio) · [Agent guide](AGENTS.md) · [Design playbook](docs/Playbook.md)
 
 | What do you have? | Start here |
 | --- | --- |
@@ -13,6 +13,8 @@ Make a Slack emoji pack your friends will recognize. Compare drawings at reactio
 
 ![Pip comparison showing the audit summary, both backgrounds and the first vote](docs/review.png)
 
+**Want just the emoji?** [Get the approved Pip pack](https://github.com/stevehumer/emoji-studio/releases/download/v1.1.0/Pip-12-Share.zip) with 12 Slack PNGs and an offline gallery.
+
 **Try a review.** Select **Try Pip** in Full Studio and open **Review dashboard**. Hide the labels, switch to 16 px and decide whether a paw, a bulb or a coffee cup tells the story. Click any portrait to check the source against the anchor. The dashboard shows both the measurements and the reviewer’s reasoning.
 
 ## Quick Pack
@@ -20,7 +22,7 @@ Make a Slack emoji pack your friends will recognize. Compare drawings at reactio
 Already have PNGs? This runs offline in your browser. No account, Python, agent or API key required.
 
 1. Unzip the download and open **Quick Pack.html**. From a source checkout, open `quick-pack/index.html`.
-2. Drop in transparent PNGs, or select the four files in `examples` to try it with Pip, the red panda.
+2. Drop in transparent PNGs or select **Try Pip’s 12 reactions** in the download. In the source checkout, try the four PNGs in `examples`.
 3. Add an optional prefix like `pip`. Edit names under each tile. Check them at 16 and 20 px, hide the labels, and try dark tiles.
 4. Download the ZIP. It holds one 128 × 128 PNG per reaction and an offline `Index.html` gallery. Extract the ZIP before opening the gallery. Use the PNGs for custom emoji and the filenames without extensions as their names.
 
