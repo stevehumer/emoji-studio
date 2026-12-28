@@ -62,14 +62,14 @@ def measure(blob, item):
     h, w = a.shape[:2]
     assert (w, h) == (128, 128)
     alpha = a[:, :, 3]
-    row = dict(
-        sha256=digest(blob),
-        bytes=len(blob),
-        holds=[],
-        flags=[],
-        head_px=None,
-        opacity_pct=round(alpha.mean() / 2.55, 2),
-    )
+    row = {
+        "sha256": digest(blob),
+        "bytes": len(blob),
+        "holds": [],
+        "flags": [],
+        "head_px": None,
+        "opacity_pct": round(alpha.mean() / 2.55, 2),
+    }
     if item["id"] != row["sha256"]:
         row["holds"].append("Changed pixels. Re-mark a new version")
     if len(blob) > 131072:
@@ -86,9 +86,10 @@ def measure(blob, item):
         ]
         if min(row["padding_TRBL"]) == 0:
             row["holds"].append("Artwork touches the outer edge")
-    if alpha[0].any() or alpha[-1].any() or alpha[:, 0].any() or alpha[:, -1].any():
-        if not row["holds"]:
-            row["flags"].append("Trace alpha at edge")
+    if not row["holds"] and (
+        alpha[0].any() or alpha[-1].any() or alpha[:, 0].any() or alpha[:, -1].any()
+    ):
+        row["flags"].append("Trace alpha at edge")
     if any(v <= 5 for v in components(alpha > 8)):
         row["flags"].append("Tiny detached detail")
     pts = {k: np.array(v, float) for k, v in item["marks"].items()}
@@ -144,7 +145,9 @@ def measure(blob, item):
         patch = a[max(0, y - 2) : y + 3, max(0, x - 2) : x + 3]
         rgb = patch[patch[:, :, 3] > 230, :3]
         if len(rgb) >= 9:
-            row[field] = "#%02x%02x%02x" % tuple(np.median(rgb, axis=0).astype(int))
+            row[field] = "#{:02x}{:02x}{:02x}".format(
+                *tuple(np.median(rgb, axis=0).astype(int))
+            )
         else:
             row["flags"].append("Insufficient opaque " + field)
     return row

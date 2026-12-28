@@ -64,7 +64,7 @@ def hand_metrics(hand, H):
         pts = hand["stack"]
         if len(pts) != 5:
             raise ValueError("Four curled finger intervals require five marks")
-        gaps = [length([a, b]) for a, b in zip(pts, pts[1:])]
+        gaps = [length(pts[i : i + 2]) for i in range(4)]
         if abs(sum(gaps) - span) > 0.03 * span or any(
             math.dist(a, b) > 0.025 * span
             for a, b in zip(hand["span"], [pts[0], pts[-1]])
@@ -95,14 +95,14 @@ def hand_metrics(hand, H):
         changes.update(
             {
                 digit + "_" + name: value
-                for name, value in dict(
-                    length_px=L,
-                    width_px=mid,
-                    length_span=L / span,
-                    width_span=mid / span,
-                    aspect=L / mid,
-                    taper=W[-1] / W[0],
-                ).items()
+                for name, value in {
+                    "length_px": L,
+                    "width_px": mid,
+                    "length_span": L / span,
+                    "width_span": mid / span,
+                    "aspect": L / mid,
+                    "taper": W[-1] / W[0],
+                }.items()
             }
         )
         if hand.get("stack"):
@@ -211,8 +211,8 @@ def check_arms(row, d):
                     row["flags"].append("Elbow unresolved")
                 continue
 
-            def point(name):
-                p = m[name]
+            def point(name, arm=m):
+                p = arm[name]
                 if len(p) != 2 or not all(0 <= x < 128 for x in p):
                     raise ValueError
                 return p
@@ -232,14 +232,14 @@ def check_arms(row, d):
                     max(-1, min(1, (U * U + F * F - reach * reach) / (2 * U * F)))
                 )
             )
-            vals = dict(
-                upper_H=U / H,
-                fore_H=F / H,
-                reach_H=reach / H,
-                width_H=width / H,
-                fore_upper=F / U,
-                bend_deg=angle,
-            )
+            vals = {
+                "upper_H": U / H,
+                "fore_H": F / H,
+                "reach_H": reach / H,
+                "width_H": width / H,
+                "fore_upper": F / U,
+                "bend_deg": angle,
+            }
             row.update({k + field: round(val, 4) for field, val in vals.items()})
             for q in ("bend_expected", "crease", "contour", "depth", "small_read"):
                 if type(m[q]) is not bool:

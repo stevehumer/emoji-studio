@@ -19,40 +19,42 @@ class Study(unittest.TestCase):
         self.samples = []
         for name in ["happy", "laugh", "coffee"]:
             b = (examples / (name + ".png")).read_bytes()
-            item = dict(
-                pose="front",
-                limbs="none",
-                marks=dict(
-                    crown=[62, 15],
-                    chin=[63, 100],
-                    eyeL=[47, 64],
-                    eyeR=[84, 63],
-                    nose=[65, 71],
-                    lipL=[55, 79],
-                    lipR=[75, 79],
-                    cheekL=[21, 78],
-                    cheekR=[105, 78],
-                ),
-                notes="Synthetic test coordinates",
-                anatomy={},
-            )
+            item = {
+                "pose": "front",
+                "limbs": "none",
+                "marks": {
+                    "crown": [62, 15],
+                    "chin": [63, 100],
+                    "eyeL": [47, 64],
+                    "eyeR": [84, 63],
+                    "nose": [65, 71],
+                    "lipL": [55, 79],
+                    "lipR": [75, 79],
+                    "cheekL": [21, 78],
+                    "cheekR": [105, 78],
+                },
+                "notes": "Synthetic test coordinates",
+                "anatomy": {},
+            }
             self.samples.append((b, b, item))
         t.HOME = Path(self.tmp.name)
         self.p = t.create("trial", ["happy"], "PRIVATE", self.samples[0][0])
 
     def candidate(self, n, index):
         src, lo, i = self.samples[index]
-        t.set_plan(self.p, n, dict(meaning="well done", cue="smile", peer="", level=1))
+        t.set_plan(
+            self.p, n, {"meaning": "well done", "cue": "smile", "peer": "", "level": 1}
+        )
         key = t.add(self.p, n, src, lo)
         form = copy.deepcopy(
             {k: i[k] for k in ["marks", "anatomy", "pose", "notes", "limbs"]}
         )
-        form["review"] = dict(
-            identity="test comparison",
-            read="test read",
-            box=[15, 28, 74, 65],
-            decision="keep",
-        )
+        form["review"] = {
+            "identity": "test comparison",
+            "read": "test read",
+            "box": [15, 28, 74, 65],
+            "decision": "keep",
+        }
         t.edit(self.p, key, form)
         return key, form
 
@@ -101,7 +103,9 @@ class Study(unittest.TestCase):
                 t.approve(p, new, False)
         t.edit(p, new, f)
         t.set_plan(
-            p, "job", dict(level=3, meaning="different", cue="smile", peer="happy")
+            p,
+            "job",
+            {"level": 3, "meaning": "different", "cue": "smile", "peer": "happy"},
         )
         with self.assertRaises(ValueError):
             t.approve(p, new, False)

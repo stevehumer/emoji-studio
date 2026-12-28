@@ -105,7 +105,7 @@ class Study(unittest.TestCase):
             b = (demo.ROOT.parent / "happy.png").read_bytes()
             p = studio.create("test", ["happy"], "", b)
             studio.set_plan(
-                p, "happy", dict(meaning="Glad", cue="Smile", level=0, peer="")
+                p, "happy", {"meaning": "Glad", "cue": "Smile", "level": 0, "peer": ""}
             )
             k = studio.add(p, "happy", b, b)
             with self.assertRaises(ValueError):

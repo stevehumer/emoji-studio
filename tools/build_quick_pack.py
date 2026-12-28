@@ -41,12 +41,12 @@ def build(output):
         files[fn] = (ROOT / fn).read_bytes()
     files["LICENSE"] = (ROOT / "LICENSE").read_bytes()
     files["README.txt"] = (
-        "Unzip the entire folder, then open Quick Pack.html in a browser. "
-        "Keep pack.js, style.css and examples together with the HTML. "
-        "Choose your own transparent PNGs or try the included fictional red panda illustrations. "
-        "The generated pack includes rendered PNGs and an offline gallery. "
-        "Keep the originals separately. No install or account is needed."
-    ).encode()
+        b"Unzip the entire folder, then open Quick Pack.html in a browser. "
+        b"Keep pack.js, style.css and examples together with the HTML. "
+        b"Choose your own transparent PNGs or try the included fictional red panda illustrations. "
+        b"The generated pack includes rendered PNGs and an offline gallery. "
+        b"Keep the originals separately. No install or account is needed."
+    )
     with ZipFile(output, "x", ZIP_DEFLATED) as archive:
         for name, data in files.items():
             archive.writestr(name, data)

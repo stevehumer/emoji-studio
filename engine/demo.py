@@ -34,12 +34,12 @@ def load(studio, name):
         studio.set_plan(
             p,
             n,
-            dict(
-                meaning=record["meaning"],
-                cue=record["cue"],
-                level=record["level"],
-                peer="",
-            ),
+            {
+                "meaning": record["meaning"],
+                "cue": record["cue"],
+                "level": record["level"],
+                "peer": "",
+            },
         )
         for letter, item in record["versions"].items():
             key = studio.add(p, n, *assets[n, letter])
@@ -47,6 +47,6 @@ def load(studio, name):
                 p["study_reference"] = key
             studio.edit(p, key, item["form"])
             if letter == record["pick"]:
-                p["recommendations"][n] = dict(key=key, reason=record["reason"])
+                p["recommendations"][n] = {"key": key, "reason": record["reason"]}
     studio.save(p, "Loaded Pip study. All votes open.")
     return p

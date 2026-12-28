@@ -20,7 +20,7 @@ def snapshot(p, rows, file, *, sources=False, live=False):
     groups, peers = [], {}
     reference = p["anchor"] or p.get("study_reference")
     for n in p["roster"]:
-        group = dict(name=n, options=[], reason="")
+        group = {"name": n, "options": [], "reason": ""}
         groups.append(group)
         rec = p.get("recommendations", {}).get(n, {})
         for k, item in p["items"].items():
@@ -35,20 +35,20 @@ def snapshot(p, rows, file, *, sources=False, live=False):
             )
             if pick:
                 group["reason"] = rec["reason"]
-            option = dict(
-                id=k,
-                version=item["version"],
-                approved=p["selections"].get(n) == k,
-                anchor=k == reference,
-                pick=pick,
-                image=png(data),
-                pose=item["pose"],
-                box=item.get("review", {}).get("box"),
-                marks=item["marks"],
-                notes=item["notes"],
-                exception=item.get("review", {}).get("exception", ""),
-                row=row,
-            )
+            option = {
+                "id": k,
+                "version": item["version"],
+                "approved": p["selections"].get(n) == k,
+                "anchor": k == reference,
+                "pick": pick,
+                "image": png(data),
+                "pose": item["pose"],
+                "box": item.get("review", {}).get("box"),
+                "marks": item["marks"],
+                "notes": item["notes"],
+                "exception": item.get("review", {}).get("exception", ""),
+                "row": row,
+            }
             if live:
                 option["source"] = "source/" + k
             elif sources:
@@ -75,14 +75,14 @@ def snapshot(p, rows, file, *, sources=False, live=False):
             [[g["name"], [o["id"] for o in g["options"]]] for g in groups]
         ).encode()
     )
-    return dict(
-        name=p["name"],
-        revision=p["revision"],
-        groups=groups,
-        pairs=pairs,
-        key=key,
-        approved=bool(p["anchor"]),
-    )
+    return {
+        "name": p["name"],
+        "revision": p["revision"],
+        "groups": groups,
+        "pairs": pairs,
+        "key": key,
+        "approved": bool(p["anchor"]),
+    }
 
 
 def render(p, rows, file, **options):

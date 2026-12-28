@@ -37,7 +37,7 @@ class PublicExamples(unittest.TestCase):
         ):
             p = studio.create("pip", ["happy"], "private notes", image)
             studio.set_plan(
-                p, "happy", dict(meaning="Happy", level=0, cue="Smile", peer="")
+                p, "happy", {"meaning": "Happy", "level": 0, "cue": "Smile", "peer": ""}
             )
             key = studio.add(p, "happy", image, image)
             studio.edit(p, key, record)

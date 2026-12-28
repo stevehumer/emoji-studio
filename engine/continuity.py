@@ -112,16 +112,16 @@ def reference_id(p):
 
 def binding(p, k):
     spec = plan(p, p["items"][k]["name"])
-    return dict(
-        proof=k,
-        anchor=p["anchor"] or p.get("study_reference") or k,
-        secondary=reference_id(p),
-        plan=digest(
+    return {
+        "proof": k,
+        "anchor": p["anchor"] or p.get("study_reference") or k,
+        "secondary": reference_id(p),
+        "plan": digest(
             json.dumps(
                 [spec, p["selections"].get(spec.get("peer"))], sort_keys=True
             ).encode()
         ),
-    )
+    }
 
 
 def review(p, k, row):
@@ -274,19 +274,23 @@ def handoff(p, folder, n=None):
         if peer:
             lines.append("Pose peer  art/" + peer + "-source.png")
         lines += [
-            "Use this person’s clean anchor for identity and an appropriate expression peer. "
-            "Preserve hairline, natural asymmetry, eye shape, jaw, neck, clothing and colors. "
-            "Change one variable per variant. Make an original transparent square with a narrow margin. "
-            "Aim for a main cue around 40–56 px on the 128 proof, with a 1 px stroke at 16 where possible. "
-            "Keep the eyes clear. Check hand side, grip, depth and the working surface."
+            (
+                "Use this person’s clean anchor for identity and an appropriate expression peer. "
+                "Preserve hairline, natural asymmetry, eye shape, jaw, neck, clothing and colors. "
+                "Change one variable per variant. Make an original transparent square with a narrow margin. "
+                "Aim for a main cue around 40–56 px on the 128 proof, with a 1 px stroke at 16 where possible. "
+                "Keep the eyes clear. Check hand side, grip, depth and the working surface."
+            )
         ]
     lines += ["", "## Recent decisions"] + [
         "- " + event[:250] for _, event in p["history"][-4:]
     ]
     lines += [
         "",
-        "Use AGENTS.md. Preserve prior proofs. Compare at source and at 128, 32, 24, 20 and 16 on both themes. "
-        "Judge identity and the intended reply separately. Present alternatives with a recommendation. "
-        "Only approve or package when asked.",
+        (
+            "Use AGENTS.md. Preserve prior proofs. Compare at source and at 128, 32, 24, 20 and 16 on both themes. "
+            "Judge identity and the intended reply separately. Present alternatives with a recommendation. "
+            "Only approve or package when asked."
+        ),
     ]
     return "\n".join(lines) + "\n"

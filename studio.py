@@ -116,7 +116,7 @@ def inspect_image(data, photo=False):
 
 
 def create(name, names, brief, photo):
-    w, fmt = inspect_image(photo, True)
+    _w, fmt = inspect_image(photo, True)
     path = folder(name)
     require(not path.exists(), "That project exists. Open it from the project menu.")
     p = {
@@ -210,7 +210,7 @@ def add_photo(p, b, role):
     )
     name = "view-" + digest(b) + "." + fmt
     (root / name).write_bytes(b)
-    p.setdefault("photos", []).append(dict(file=name, role=role, sha=digest(b)))
+    p.setdefault("photos", []).append({"file": name, "role": role, "sha": digest(b)})
     save(p, "Additional reference · " + role)
 
 
@@ -232,13 +232,13 @@ def set_alternate(p, k, label):
         k in p["selections"].values() or i.get("review", {}).get("decision") == "keep",
         "Check the alternate and its likeness first.",
     )
-    p["secondary_reference"] = dict(
-        id=k,
-        source="art/" + k + "-source.png",
-        proof="art/" + k + "-proof.png",
-        source_sha=i["source_sha"],
-        label=label,
-    )
+    p["secondary_reference"] = {
+        "id": k,
+        "source": "art/" + k + "-source.png",
+        "proof": "art/" + k + "-proof.png",
+        "source_sha": i["source_sha"],
+        "label": label,
+    }
     save(p, "User chose alternate expression " + k + " · " + label)
 
 
@@ -331,8 +331,8 @@ def audit(p):
     second = {}
     if alt:
         c.compare_pose(second, alt, None)
-    for k in results:
-        c.compare_pose(results[k], p["items"][k], None)
+    for k, row in results.items():
+        c.compare_pose(row, p["items"][k], None)
     for k, row in results.items():
         if reference and k != reference:
             c.compare_pose(row, p["items"][k], results[reference])
@@ -370,7 +370,7 @@ def edit(p, key, form):
     require(
         isinstance(a, dict)
         and set(a)
-        <= set(["hands", "arms", "hand_exclusion", "contact", "contact_required"]),
+        <= {"hands", "arms", "hand_exclusion", "contact", "contact_required"},
         "Check anatomy JSON keys.",
     )
     if a.get("contact"):
@@ -450,7 +450,7 @@ def recommend(p, key, why):
     c.ready(p, key, row)
     require(not row["holds"], "Resolve holds before recommending this proof.")
     name = p["items"][key]["name"]
-    p.setdefault("recommendations", {})[name] = dict(key=key, reason=why.strip())
+    p.setdefault("recommendations", {})[name] = {"key": key, "reason": why.strip()}
     save(p, "Recommended " + name + " " + key)
 
 
@@ -649,7 +649,7 @@ def export(p):
             digest(pack[f]) == k and digest(masters[f]) == i["source_sha"],
             "Digest mismatch",
         )
-        manifest[f] = dict(proof=k, source=i["source_sha"])
+        manifest[f] = {"proof": k, "source": i["source_sha"]}
     dest = path / "releases" / ("v" + str(p["revision"] + 1))
     require(not dest.exists(), "That release already exists.")
     dest.parent.mkdir(exist_ok=True)
@@ -802,7 +802,7 @@ def serve(open_browser):
                         "application/zip",
                     )
                 return self.reply(file(p, parts[4], kind).read_bytes(), "image/png")
-            except Exception:
+            except (OSError, ValueError, LookupError, TypeError):
                 self.reply({}, code=404)
 
         def do_POST(self):
@@ -820,15 +820,15 @@ def serve(open_browser):
                 n = v.get("name")
                 if op == "list":
                     return self.reply(
-                        dict(
-                            names=sorted(
+                        {
+                            "names": sorted(
                                 f.name
                                 for f in HOME.iterdir()
                                 if (f / "project.json").is_file() and not f.is_symlink()
                             ),
-                            presets=PRESETS,
-                            labels=LABELS,
-                        )
+                            "presets": PRESETS,
+                            "labels": LABELS,
+                        }
                     )
                 key = v.get("key")
 
@@ -900,15 +900,22 @@ def serve(open_browser):
                 )
                 ref = alternate(p)
                 self.reply(
-                    dict(
-                        p=p,
-                        rows=audit(p),
-                        key=key,
-                        packages=packages,
-                        alternate=ref["marks"] if ref else None,
-                    )
+                    {
+                        "p": p,
+                        "rows": audit(p),
+                        "key": key,
+                        "packages": packages,
+                        "alternate": ref["marks"] if ref else None,
+                    }
                 )
-            except Exception as ex:
+            except (
+                ValueError,
+                LookupError,
+                TypeError,
+                OSError,
+                zipfile.BadZipFile,
+                Image.DecompressionBombError,
+            ) as ex:
                 self.reply(
                     {"error": str(ex) or "Check the project or image."}, code=400
                 )
